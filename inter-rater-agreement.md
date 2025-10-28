@@ -5,7 +5,7 @@ This repo contains the CSV used to compute **Krippendorff’s alpha (nominal)** 
 ## Purpose
 We quantify inter-coder reliability for **single-label** annotations: 4 coders (C1–C4) each assign **one nominal failure category** to every unit ( trial/segment).
 
-## CSV format (what the calculator expects)
+## CSV format
 - **Rows = units/items** (no unit IDs in the file).
 - **Columns = coders** (exactly 4 columns for C1–C4).
 - **Cells = category codes** as integers (e.g., `1`, `2`, `3`), **or** `NA` for missing.
