@@ -1,56 +1,40 @@
-# README — IRR Data Format for Video Coding (Krippendorff’s α)
+# IRR Data Format for k-alpha.org (4 coders, single-label)
 
-This short guide shows the **CSV format** we use to compute **inter-coder agreement** (Krippendorff’s alpha, nominal) for the video-coded HRI/HRC failures.
+This repo contains the CSV used to compute **Krippendorff’s alpha (nominal)** with the official web calculator: <https://www.k-alpha.org>.
 
 ## Purpose
-We measure agreement on **binary, multi-label decisions**: for each **unit** (trial or time-segment) and **failure category**, each coder marks **1 = present** or **0 = absent**. Krippendorff’s α (nominal) handles 0/1 data and **allows missing** values.
+We quantify inter-coder reliability for **single-label** annotations: 4 coders (C1–C4) each assign **one nominal failure category** to every unit ( trial/segment).
 
-## Unit of analysis
-- **unit_id:** `trial_###` or a finer **segment** id if you sliced trials.
-- **category:** emergent failure label (string), one row per (unit, category, coder).
-- **coder:** coder identifier (e.g., `C1`, `C2`, `C3`).
-- **label:** 0/1 (present/absent). Leave blank/NA if coder did not rate that unit–category.
+## CSV format (what the calculator expects)
+- **Rows = units/items** (no unit IDs in the file).
+- **Columns = coders** (exactly 4 columns for C1–C4).
+- **Cells = category codes** as integers (e.g., `1`, `2`, `3`), **or** `NA` for missing.
+- **No header row, no IDs, no extra columns**.
+- **Delimiter**: comma `,` (or semicolon `;`), used consistently.
 
-## File format (long form)
-Create a single CSV named, for example, `irr_annotations_long.csv`:
+### Example (as it appears in the CSV)
+<img width="863" height="102" alt="image" src="https://github.com/user-attachments/assets/d6390e35-037e-4e3b-aa26-fad4284a49b0" />
 
-| unit_id  | category               | coder | label |
-|----------|------------------------|:-----:|:-----:|
-| T001     | timing_delay           |  C1   |   1   |
-| T001     | timing_delay           |  C2   |   1   |
-| T001     | redundant_retrieval    |  C1   |   0   |
-| T001     | redundant_retrieval    |  C2   |   1   |
-| T002     | timing_delay           |  C1   |   0   |
-| T002     | timing_delay           |  C2   |   0   |
-| T002     | space_conflict         |  C1   |   1   |
-| T002     | space_conflict         |  C2   |       |  ← missing (coder didn’t rate)
-| T003     | timing_delay           |  C1   |   1   |
-| T003     | timing_delay           |  C2   |   1   |
+> Each line = one item. Columns are C1,C2,C3,C4. Use `NA` (uppercase) for missing.
 
-Notes:
-- **Multi-label:** if a unit has multiple failures, you’ll have multiple rows (one per category).
-- **Missing values:** leave empty; α will ignore missing coder–unit pairs.
+## How to use
+1. Export your matrix to CSV **without** headers/IDs.
+2. Visit <https://www.k-alpha.org/krippendorffs-alpha-calculator-k-alpha-official-website>.
+3. Upload the CSV, choose **Nominal** measurement level, and compute α.
 
-## Pivot to α input (wide matrix of coders)
-Krippendorff’s α expects a **matrix** with **rows = coders**, **columns = items**. Each “item” here is a **(unit_id, category)** pair.
+## Interpreting α (rule of thumb)
+- **≥ 0.80**: good reliability  
+- **0.67–0.79**: acceptable/exploratory  
+- **< 0.67**: reconsider coder training/codebook
+- **Alpha = 0**: Indicates no agreement among raters other than what would be expected by chance. It is similar to a random rating pattern.
+- **Alpha < 0**: A negative value of Krippendorff's Alpha indicates systematic disagreement among raters. This situation might arise in cases where raters are systematically inclined in opposite rating directions.
 
-```python
-import pandas as pd
-import krippendorff
+## Writing Template
+A group of [Number] raters with backgrounds in [Pertinent fields] took part in this study [Here, the raters themselves may be the authors of the study]. Before the rating exercise, they underwent a training session that included familiarising them with the rating scheme, practising rating exercises, and discussing to clarify any ambiguities.
 
-df = pd.read_csv("irr_annotations_long.csv")
-# Build item ids: one column per unique (unit, category)
-df["item"] = df["unit_id"] + " | " + df["category"]
+The rating scheme was developed based on [Here, the authors should delineate the theoretical framework or scholarly literature that informed the development of their rating scheme]. It consisted of [Number] categories, each with a defined set of attributes [Here, authors could describe in detail the characteristics of each category].
 
-# Long → wide: columns = coders, rows = items (values = 0/1/NA)
-M = df.pivot_table(index="item", columns="coder", values="label")
+Krippendorff's Alpha was employed to assess the inter-rater reliability of the rating scheme (Krippendorff, 2019). This statistical measure is particularly suited for studies with multiple raters and different levels of measurement. It is a measure that accommodates different numbers of raters, sample sizes, and missing data, making it appropriate for numerous study designs (Krippendorff, 2019).
 
-# To compute overall α across all categories:
-alpha_overall = krippendorff.alpha(reliability_data=M.T.to_numpy(), level_of_measurement='nominal')
-print("α (overall):", round(alpha_overall, 3))
+In the present case, each rater independently provided ratings. The rated data were then input into the web-based statistical package K-Alpha Calculator (Marzi et al., 2024). The analysis provided a reliability coefficient for the coding scheme, indicating the extent of agreement among raters beyond chance. The resulting Krippendorff's Alpha coefficient is [Insert the Krippendorff's Alpha value calculated with K-Alpha Calculator, eventually including the Confidence Intervals (CI)], recalling that the threshold for a satisfactory level of this coefficient is 0.80, as suggested by Krippendorff (2019).
 
-# To compute α per category (optional):
-for cat, sub in df.groupby("category"):
-    Mw = sub.pivot_table(index="unit_id", columns="coder", values="label")
-    a = krippendorff.alpha(reliability_data=Mw.T.to_numpy(), level_of_measurement='nominal')
-    print(f"α ({cat}):", round(a, 3))
