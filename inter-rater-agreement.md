@@ -1,40 +1,54 @@
-# IRR Data Format for k-alpha.org (4 coders, single-label)
+# IRR (Krippendorff’s α) — Framewise, 4 Coders
 
-This repo contains the CSV used to compute **Krippendorff’s alpha (nominal)** with the official web calculator: <https://www.k-alpha.org>.
+Estimate inter-coder reliability for **single-label** video failures coded **per frame** by **4 coders**. We compute **Krippendorff’s α (nominal)** in Python.
 
-## Purpose
-We quantify inter-coder reliability for **single-label** annotations: 4 coders (C1–C4) each assign **one nominal failure category** to every unit ( trial/segment).
+## Data → Matrix
 
-## CSV format
-- **Rows = units/items** (no unit IDs in the file).
-- **Columns = coders** (exactly 4 columns for C1–C4).
-- **Cells = category codes** as integers (e.g., `1`, `2`, `3`), **or** `NA` for missing.
-- **No header row, no IDs, no extra columns**.
-- **Delimiter**: comma `,` (or semicolon `;`), used consistently.
+* One CSV **per coder** with columns: `video`, `videoLabels`.
+* Each `videoLabels` item:
 
-### Example (as it appears in the CSV)
-<img width="863" height="102" alt="image" src="https://github.com/user-attachments/assets/d6390e35-037e-4e3b-aa26-fad4284a49b0" />
+  ```
+  {"ranges":[{"start":<frame>,"end":<frame>}], "timelinelabels":["<Label>"]}
+  ```
+* Treat `start`/`end` as **frame numbers (inclusive)**.
+* Use label **`Time`** only to set a video’s **last frame**.
+* **Exclude** from coding (case-insensitive): `Time`, `success/sucess`, `failure`.
 
-> Each line = one item. Columns are C1,C2,C3,C4. Use `NA` (uppercase) for missing.
+**Matrix for α**
 
-## How to use
-1. Export your matrix to CSV **without** headers/IDs.
-2. Visit <https://www.k-alpha.org/krippendorffs-alpha-calculator-k-alpha-official-website>.
-3. Upload the CSV, choose **Nominal** measurement level, and compute α.
+* **Rows:** frames (all videos concatenated in natural order, e.g., `0121.mp4`, `0122.mp4`, …).
+* **Columns:** coders (C1–C4).
+* **Cells:** integers — `0` = none, `1` = Timing Delay, `2+` = other failures (consistent across coders).
+* **CSV without header** (comma-separated).
 
-## Interpreting α (rule of thumb)
-- **≥ 0.80**: good reliability  
-- **0.67–0.79**: acceptable/exploratory  
-- **< 0.67**: reconsider coder training/codebook
-- **Alpha = 0**: Indicates no agreement among raters other than what would be expected by chance. It is similar to a random rating pattern.
-- **Alpha < 0**: A negative value of Krippendorff's Alpha indicates systematic disagreement among raters. This situation might arise in cases where raters are systematically inclined in opposite rating directions.
+## Build the matrix
 
-## Writing Template
-A group of [Number] raters with backgrounds in [Pertinent fields] took part in this study [Here, the raters themselves may be the authors of the study]. Before the rating exercise, they underwent a training session that included familiarising them with the rating scheme, practising rating exercises, and discussing to clarify any ambiguities.
+```bash
+pip install pandas numpy krippendorff
+python build_alpha_v5.py \
+  --csv-dir ./labeler_csvs \
+  --glob "*.csv" \
+  --outdir ./out
+```
 
-The rating scheme was developed based on [Here, the authors should delineate the theoretical framework or scholarly literature that informed the development of their rating scheme]. It consisted of [Number] categories, each with a defined set of attributes [Here, authors could describe in detail the characteristics of each category].
+**Outputs**
 
-Krippendorff's Alpha was employed to assess the inter-rater reliability of the rating scheme (Krippendorff, 2019). This statistical measure is particularly suited for studies with multiple raters and different levels of measurement. It is a measure that accommodates different numbers of raters, sample sizes, and missing data, making it appropriate for numerous study designs (Krippendorff, 2019).
+* `out/irr_frames_matrix.csv`
+* `out/frame_index.csv`
+* `out/category_codes.json`
+* `out/coder_columns.json`
 
-In the present case, each rater independently provided ratings. The rated data were then input into the web-based statistical package K-Alpha Calculator (Marzi et al., 2024). The analysis provided a reliability coefficient for the coding scheme, indicating the extent of agreement among raters beyond chance. The resulting Krippendorff's Alpha coefficient is [Insert the Krippendorff's Alpha value calculated with K-Alpha Calculator, eventually including the Confidence Intervals (CI)], recalling that the threshold for a satisfactory level of this coefficient is 0.80, as suggested by Krippendorff (2019).
+## Compute & interpret α
 
+```python
+import numpy as np, pandas as pd, krippendorff
+
+M = pd.read_csv("out/irr_frames_matrix.csv", header=None).to_numpy(float)
+a = krippendorff.alpha(reliability_data=M.T, level_of_measurement="nominal")
+print(f"α = {a:.3f}")
+print("≥0.80 strong; 0.67–0.79 moderate (tentative); <0.67 poor; 0 none; <0 negative (systematic disagreement).")
+```
+
+## One-sentence report
+
+> Four raters independently coded framewise failures (0 = none, 1 = Timing Delay, 2+ = others). Krippendorff’s α (nominal) on the frames×raters matrix was **[α]**, indicating **[interpretation per rubric]**.
