@@ -1,0 +1,4 @@
+Coders: ['amanuel', 'grant']
+Labels map: {'none': 0, 'Timing Delay': 1, 'Safety Avoidance': 2}
+Matrix shape (items×raters): (2716, 2)
+Krippendorff's α (nominal): 1.000
