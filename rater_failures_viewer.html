@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Failure Labels Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        #searchInput {
+            width: 50%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #d7ccc8;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr.group-border td {
+            border-top: 3px solid #333 !important;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        a.video-link {
+            color: #0077cc;
+            text-decoration: none;
+        }
+
+        a.video-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>⚠️ Failure Labels Viewer</h2>
+    <!-- <p class="note">Showing only videos where at least one label <b>is not</b> "Time", "Success", or "Failure".</p> -->
+    <input type="text" id="searchInput" placeholder="Search by video filename or label..." onkeyup="searchTable()">
+
+    <table id="failureTable">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        // --- Utility: load and parse CSV ---
+        async function loadCSV() {
+            const response = await fetch("rater_label_comparison.csv?_=" + new Date().getTime());
+            const text = await response.text();
+            const rows = text.trim().split("\n").map(r => r.split(","));
+            return rows;
+        }
+
+        // --- Build filtered table ---
+        function renderFilteredTable(rows) {
+            const tableHead = document.querySelector("#failureTable thead");
+            const tableBody = document.querySelector("#failureTable tbody");
+            tableHead.innerHTML = "";
+            tableBody.innerHTML = "";
+
+            const headers = [...rows[0], "Video"]; // Add "Video" column
+            const excludeLabels = ["Time", "Sucess", "Failure"];
+            const filenames = new Set();
+            let lastFilename = null;
+
+            // Header
+            const headerRow = document.createElement("tr");
+            headers.forEach(h => {
+                const th = document.createElement("th");
+                th.textContent = h;
+                headerRow.appendChild(th);
+            });
+            tableHead.appendChild(headerRow);
+
+            // Rows
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const label = row[1].trim();
+                if (excludeLabels.includes(label)) continue; // Skip neutral labels
+
+                const tr = document.createElement("tr");
+
+                // Group border
+                const filename = row[0];
+                if (lastFilename && filename !== lastFilename) {
+                    tr.classList.add("group-border");
+                }
+                lastFilename = filename;
+
+                // Color by filename
+                if (!filenames.has(filename)) filenames.add(filename);
+                const colorIndex = Array.from(filenames).indexOf(filename);
+                const colors = ["#fff3e0", "#f8f9fa", "#fce4ec", "#e3f2fd", "#e8f5e9",
+                    "#ede7f6", "#f3e5f5", "#e0f7fa", "#f1f8e9"];
+                tr.style.backgroundColor = colors[colorIndex % colors.length];
+
+                // Add data cells
+                row.forEach(cell => {
+                    const td = document.createElement("td");
+                    td.textContent = cell;
+                    tr.appendChild(td);
+                });
+
+                // Placeholder video link column
+                const videoTd = document.createElement("td");
+                const a = document.createElement("a");
+                a.href = "#"; // Placeholder — replace with actual video link later
+                a.textContent = "[link]";
+                a.classList.add("video-link");
+                videoTd.appendChild(a);
+                tr.appendChild(videoTd);
+
+                tableBody.appendChild(tr);
+            }
+
+            if (tableBody.children.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = headers.length;
+                td.style.textAlign = "center";
+                td.textContent = "✅ No failures found!";
+                tr.appendChild(td);
+                tableBody.appendChild(tr);
+            }
+        }
+
+        // --- Search function ---
+        function searchTable() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const rows = document.querySelectorAll("#failureTable tbody tr");
+            rows.forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(input) ? "" : "none";
+            });
+        }
+
+        // --- Auto-refresh every 10s (optional) ---
+        setInterval(() => loadCSV().then(renderFilteredTable), 10000);
+
+        // --- Initial load ---
+        loadCSV().then(renderFilteredTable);
+    </script>
+
+</body>
+
+</html>
