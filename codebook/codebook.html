@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Human–Robot Collaboration Failure Codebook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="codebook.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="app-title">
+        <h1>Failure Codebook</h1>
+        <span>HRC Video Coding</span>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Filter by name or family..." autocomplete="off" />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill primary">4 Raters</div>
+        <div class="pill">Onset / offset rules</div>
+        <div class="pill">Example clips</div>
+      </div>
+
+      <ul id="categoryList" class="category-list"></ul>
+    </aside>
+
+    <!-- Main panel -->
+    <main class="main">
+      <div class="header-row">
+        <div>
+          <h2 id="detailName">Select a failure type</h2>
+          <div id="familyLabel" class="cat-family"></div>
+        </div>
+        <div id="tagRow" class="tag-row"></div>
+      </div>
+
+      <section class="definition-card">
+        <div class="subheading">Definition</div>
+        <p id="detailDefinition">
+          Click a failure type in the left panel to view its definition, temporal
+          coding rules, and example clips.
+        </p>
+        <ul id="detailNotes" class="bullet-list"></ul>
+      </section>
+
+      <section class="temporal-card">
+        <div class="subheading">Temporal coding rules</div>
+        <div class="temporal-grid">
+          <div class="temporal-block">
+            <strong>Onset (start frame)</strong>
+            <span id="detailOnset">
+              Onset instructions will appear here after you select a category.
+            </span>
+          </div>
+          <div class="temporal-block">
+            <strong>Offset (end frame)</strong>
+            <span id="detailOffset">
+              Offset instructions will appear here after you select a category.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="video-card">
+        <div class="video-header">
+          <span>Example clips</span>
+        </div>
+
+        <div class="video-wrapper" id="videoWrapper">
+          <div class="empty-video" id="noVideoMessage">
+            No example clips configured for this category yet.
+            Add them in <code>FAILURES</code> in the page source.
+          </div>
+          <div class="video-grid" id="videoGrid"></div>
+        </div>
+
+        <div class="hint">
+          Tip: use <span class="kbd">←</span>/<span class="kbd">→</span> to move
+          between categories once one is selected.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="codebook.js"></script>
+</body>
+
+</html>
