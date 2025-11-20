@@ -1,0 +1,395 @@
+filename,video_id,embed_url,label,rater,start,end
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Vidhi,656,656
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Vidhi,656,656
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Vidhi,364,364
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Vidhi,364,364
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Vidhi,315,315
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Vidhi,315,315
+0121.mp4,0121,,Time,Vidhi,436,436
+0121.mp4,0121,,Sucess,Vidhi,436,436
+0122.mp4,0122,,Safety Conflict,Vidhi,237,251
+0122.mp4,0122,,Time,Vidhi,448,448
+0122.mp4,0122,,Sucess,Vidhi,448,448
+0123.mp4,0123,,Passive Wait,Vidhi,7,187
+0123.mp4,0123,,Safety Avoidance,Vidhi,236,236
+0123.mp4,0123,,Time,Vidhi,411,411
+0123.mp4,0123,,Sucess,Vidhi,411,411
+0131.mp4,0131,,Missed Grab,Vidhi,234,980
+0131.mp4,0131,,Passive Wait,Vidhi,6,1051
+0131.mp4,0131,,Time,Vidhi,1160,1160
+0131.mp4,0131,,Sucess,Vidhi,1160,1160
+0132.mp4,0132,,Passive Wait,Vidhi,6,562
+0132.mp4,0132,,Time,Vidhi,681,681
+0132.mp4,0132,,Sucess,Vidhi,681,681
+0133.mp4,0133,,Passive Wait,Vidhi,6,1059
+0133.mp4,0133,,Slippage,Vidhi,207,619
+0133.mp4,0133,,Lack Capability Reminder,Vidhi,1110,1110
+0133.mp4,0133,,Time,Vidhi,1197,1197
+0133.mp4,0133,,Sucess,Vidhi,1197,1197
+0211.mp4,0211,,Time,Vidhi,263,263
+0211.mp4,0211,,Sucess,Vidhi,263,263
+0212.mp4,0212,,Time,Vidhi,447,447
+0212.mp4,0212,,Sucess,Vidhi,447,447
+0213.mp4,0213,,Missed Grab,Vidhi,355,509
+0213.mp4,0213,,Time,Vidhi,641,641
+0213.mp4,0213,,Sucess,Vidhi,641,641
+0221.mp4,0221,,Passive Wait,Vidhi,7,307
+0221.mp4,0221,,Missed Grab,Vidhi,107,152
+0221.mp4,0221,,Time,Vidhi,360,360
+0221.mp4,0221,,Sucess,Vidhi,360,360
+0222.mp4,0222,,Passive Wait,Vidhi,6,380
+0222.mp4,0222,,Time,Vidhi,466,466
+0222.mp4,0222,,Sucess,Vidhi,466,466
+0223.mp4,0223,,Passive Wait,Vidhi,6,374
+0223.mp4,0223,,Time,Vidhi,441,441
+0223.mp4,0223,,Sucess,Vidhi,441,441
+0231.mp4,0231,,Passive Wait,Vidhi,6,366
+0231.mp4,0231,,Time,Vidhi,409,409
+0231.mp4,0231,,Sucess,Vidhi,409,409
+0232.mp4,0232,,Passive Wait,Vidhi,6,537
+0232.mp4,0232,,Time,Vidhi,605,605
+0232.mp4,0232,,Sucess,Vidhi,605,605
+0233.mp4,0233,,Missed Grab,Vidhi,151,322
+0233.mp4,0233,,Time,Vidhi,770,770
+0233.mp4,0233,,Failure,Vidhi,770,770
+0311.mp4,0311,,Time,Vidhi,381,381
+0311.mp4,0311,,Sucess,Vidhi,381,381
+0312.mp4,0312,,Missed Grab,Vidhi,354,789
+0312.mp4,0312,,Passive Wait,Vidhi,7,1042
+0312.mp4,0312,,Time,Vidhi,1092,1092
+0312.mp4,0312,,Sucess,Vidhi,1092,1092
+0313.mp4,0313,,Passive Wait,Vidhi,6,676
+0313.mp4,0313,,Time,Vidhi,728,728
+0313.mp4,0313,,Sucess,Vidhi,728,728
+0321.mp4,0321,,Passive Wait,Vidhi,6,388
+0321.mp4,0321,,Time,Vidhi,450,450
+0321.mp4,0321,,Sucess,Vidhi,450,450
+0322.mp4,0322,,Passive Wait,Vidhi,6,393
+0322.mp4,0322,,Time,Vidhi,474,474
+0322.mp4,0322,,Sucess,Vidhi,474,474
+0323.mp4,0323,,Passive Wait,Vidhi,6,367
+0323.mp4,0323,,Time,Vidhi,427,427
+0323.mp4,0323,,Sucess,Vidhi,427,427
+0331.mp4,0331,,Passive Wait,Vidhi,6,276
+0331.mp4,0331,,Time,Vidhi,477,477
+0331.mp4,0331,,Sucess,Vidhi,477,477
+0332.mp4,0332,,Passive Wait,Vidhi,6,189
+0332.mp4,0332,,Time,Vidhi,293,293
+0332.mp4,0332,,Sucess,Vidhi,293,293
+0333.mp4,0333,,Missed Grab,Vidhi,144,338
+0333.mp4,0333,,Passive Wait,Vidhi,6,310
+0333.mp4,0333,,Time,Vidhi,484,484
+0333.mp4,0333,,Sucess,Vidhi,484,484
+0411.mp4,0411,,Passive Wait,Vidhi,163,1162
+0411.mp4,0411,,Missed Grab,Vidhi,395,903
+0411.mp4,0411,,Time,Vidhi,1214,1214
+0411.mp4,0411,,Sucess,Vidhi,1214,1214
+0412.mp4,0412,,Time,Vidhi,380,380
+0412.mp4,0412,,Sucess,Vidhi,380,380
+0413.mp4,0413,,Time,Vidhi,917,917
+0413.mp4,0413,,Sucess,Vidhi,917,917
+0421.mp4,0421,,Passive Wait,Vidhi,6,113
+0421.mp4,0421,,Sucess,Vidhi,399,399
+0421.mp4,0421,,Time,Vidhi,399,399
+0422.mp4,0422,,Time,Vidhi,833,833
+0422.mp4,0422,,Failure,Vidhi,833,833
+0423.mp4,0423,,Passive Wait,Vidhi,7,374
+0423.mp4,0423,,Time,Vidhi,412,412
+0423.mp4,0423,,Sucess,Vidhi,412,412
+0431.mp4,0431,,Missed Grab,Vidhi,186,498
+0431.mp4,0431,,Safety Conflict,Vidhi,423,472
+0431.mp4,0431,,Passive Wait,Vidhi,7,536
+0431.mp4,0431,,Time,Vidhi,690,690
+0431.mp4,0431,,Sucess,Vidhi,690,690
+0432.mp4,0432,,Time,Vidhi,294,294
+0432.mp4,0432,,Sucess,Vidhi,294,294
+0433.mp4,0433,,Passive Wait,Vidhi,6,444
+0433.mp4,0433,,Time,Vidhi,72,444
+0433.mp4,0433,,Failure,Vidhi,444,444
+0511.mp4,0511,,Safety Avoidance,Vidhi,542,542
+0511.mp4,0511,,Time,Vidhi,675,675
+0511.mp4,0511,,Sucess,Vidhi,675,675
+0512.mp4,0512,,Time,Vidhi,666,666
+0512.mp4,0512,,Sucess,Vidhi,666,666
+0513.mp4,0513,,Time,Vidhi,505,505
+0513.mp4,0513,,Sucess,Vidhi,505,505
+0521.mp4,0521,,Passive Wait,Vidhi,1,603
+0521.mp4,0521,,Time,Vidhi,613,613
+0521.mp4,0521,,Failure,Vidhi,613,613
+0522.mp4,0522,,Passive Wait,Vidhi,6,366
+0522.mp4,0522,,Time,Vidhi,414,414
+0522.mp4,0522,,Sucess,Vidhi,414,414
+0523.mp4,0523,,Missed Grab,Vidhi,152,571
+0523.mp4,0523,,Passive Wait,Vidhi,6,919
+0523.mp4,0523,,Time,Vidhi,994,994
+0523.mp4,0523,,Sucess,Vidhi,994,994
+0531.mp4,0531,,Passive Wait,Vidhi,6,594
+0531.mp4,0531,,Time,Vidhi,612,612
+0531.mp4,0531,,Failure,Vidhi,612,612
+0532.mp4,0532,,Passive Wait,Vidhi,6,615
+0532.mp4,0532,,Time,Vidhi,639,639
+0532.mp4,0532,,Failure,Vidhi,639,639
+0533.mp4,0533,,Time,Vidhi,337,337
+0533.mp4,0533,,Failure,Vidhi,72,72
+0611.mp4,0611,,Missed Grab,Vidhi,440,629
+0611.mp4,0611,,Time,Vidhi,764,764
+0611.mp4,0611,,Sucess,Vidhi,764,764
+0612.mp4,0612,,Passive Wait,Vidhi,6,209
+0612.mp4,0612,,Time,Vidhi,305,305
+0612.mp4,0612,,Sucess,Vidhi,305,305
+0613.mp4,0613,,Passive Wait,Vidhi,6,218
+0613.mp4,0613,,Sucess,Vidhi,267,267
+0613.mp4,0613,,Time,Vidhi,267,267
+0621.mp4,0621,,Passive Wait,Vidhi,7,271
+0621.mp4,0621,,Time,Vidhi,373,373
+0621.mp4,0621,,Sucess,Vidhi,373,373
+0622.mp4,0622,,Passive Wait,Vidhi,6,360
+0622.mp4,0622,,Time,Vidhi,426,426
+0622.mp4,0622,,Sucess,Vidhi,426,426
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Grant,686,686
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Grant,686,686
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Grant,376,376
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Grant,376,376
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Grant,339,339
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Grant,339,339
+0121.mp4,0121,,Time,Grant,475,475
+0121.mp4,0121,,Sucess,Grant,475,475
+0122.mp4,0122,,Safety Avoidance,Grant,215,255
+0122.mp4,0122,,Time,Grant,448,448
+0122.mp4,0122,,Sucess,Grant,448,448
+0123.mp4,0123,,Time,Grant,394,394
+0123.mp4,0123,,Sucess,Grant,394,394
+0131.mp4,0131,,Time,Grant,1,1189
+0131.mp4,0131,,Missed Grab,Grant,247,945
+0131.mp4,0131,,Drop Out of Box,Grant,409,409
+0132.mp4,0132,,Time,Grant,1,718
+0132.mp4,0132,,Passive Wait,Grant,1,564
+0133.mp4,0133,,Time,Grant,1,1253
+0133.mp4,0133,,Passive Wait,Grant,1,1062
+0133.mp4,0133,,Slippage,Grant,211,471
+0211.mp4,0211,,Failure,Grant,262,262
+0211.mp4,0211,,Time,Grant,262,262
+0212.mp4,0212,,Time,Grant,469,469
+0212.mp4,0212,,Sucess,Grant,469,469
+0213.mp4,0213,,Slippage,Grant,337,337
+0213.mp4,0213,,Missed Grab,Grant,337,337
+0213.mp4,0213,,Time,Grant,659,659
+0213.mp4,0213,,Sucess,Grant,659,659
+0221.mp4,0221,,Time,Grant,391,391
+0221.mp4,0221,,Sucess,Grant,391,391
+0222.mp4,0222,,Failure,Grant,465,465
+0222.mp4,0222,,Time,Grant,465,465
+0223.mp4,0223,,Time,Grant,462,462
+0223.mp4,0223,,Sucess,Grant,462,462
+0231.mp4,0231,,Sucess,Grant,1,1
+0231.mp4,0231,,Time,Grant,1,444
+0231.mp4,0231,,Passive Wait,Grant,1,369
+0232.mp4,0232,,Sucess,Grant,2,2
+0232.mp4,0232,,Time,Grant,2,647
+0232.mp4,0232,,Passive Wait,Grant,1,539
+0233.mp4,0233,,Sucess,Grant,1,1
+0233.mp4,0233,,Time,Grant,1,808
+0233.mp4,0233,,Passive Wait,Grant,1,747
+0233.mp4,0233,,Missed Grab,Grant,149,327
+0311.mp4,0311,,Sucess,Grant,404,404
+0311.mp4,0311,,Time,Grant,404,404
+0312.mp4,0312,,Missed Grab,Grant,322,750
+0312.mp4,0312,,Passive Wait,Grant,1,1043
+0312.mp4,0312,,Sucess,Grant,1108,1108
+0312.mp4,0312,,Time,Grant,1108,1108
+0313.mp4,0313,,Passive Wait,Grant,1,677
+0313.mp4,0313,,Sucess,Grant,755,755
+0313.mp4,0313,,Time,Grant,755,755
+0321.mp4,0321,,Sucess,Grant,465,465
+0321.mp4,0321,,Time,Grant,465,465
+0322.mp4,0322,,Time,Grant,495,495
+0322.mp4,0322,,Sucess,Grant,495,495
+0323.mp4,0323,,Sucess,Grant,445,445
+0323.mp4,0323,,Time,Grant,445,445
+0331.mp4,0331,,Time,Grant,1,503
+0331.mp4,0331,,Sucess,Grant,1,1
+0331.mp4,0331,,Passive Wait,Grant,1,278
+0332.mp4,0332,,Sucess,Grant,1,1
+0332.mp4,0332,,Time,Grant,1,328
+0333.mp4,0333,,Time,Grant,1,497
+0333.mp4,0333,,Sucess,Grant,1,1
+0333.mp4,0333,,Passive Wait,Grant,1,313
+0333.mp4,0333,,Missed Grab,Grant,142,350
+0411.mp4,0411,,Passive Wait,Grant,1,1162
+0411.mp4,0411,,Sucess,Grant,1224,1224
+0411.mp4,0411,,Time,Grant,1224,1224
+0412.mp4,0412,,Sucess,Grant,406,406
+0412.mp4,0412,,Time,Grant,406,406
+0413.mp4,0413,,Sucess,Grant,944,944
+0413.mp4,0413,,Time,Grant,944,944
+0413.mp4,0413,,Lack Test Guidance,Grant,1,250
+0421.mp4,0421,,Safety Avoidance,Grant,197,210
+0421.mp4,0421,,Lack Test Guidance,Grant,398,398
+0421.mp4,0421,,Failure,Grant,398,398
+0421.mp4,0421,,Time,Grant,398,398
+0422.mp4,0422,,Drop Out of Box,Grant,267,267
+0422.mp4,0422,,Lack Test Guidance,Grant,711,711
+0422.mp4,0422,,Failure,Grant,885,885
+0422.mp4,0422,,Time,Grant,885,885
+0423.mp4,0423,,Passive Wait,Grant,1,374
+0423.mp4,0423,,Time,Grant,432,432
+0423.mp4,0423,,Sucess,Grant,432,432
+0431.mp4,0431,,Passive Wait,Grant,1,541
+0431.mp4,0431,,Time,Grant,1,699
+0431.mp4,0431,,Sucess,Grant,1,1
+0431.mp4,0431,,Missed Grab,Grant,191,505
+0432.mp4,0432,,Time,Grant,328,328
+0432.mp4,0432,,Sucess,Grant,328,328
+0433.mp4,0433,,Lack Test Guidance,Grant,1,444
+0511.mp4,0511,,Sucess,Grant,685,685
+0511.mp4,0511,,Time,Grant,685,685
+0511.mp4,0511,,Lack Capability Reminder,Grant,590,590
+0512.mp4,0512,,Time,Grant,674,674
+0512.mp4,0512,,Sucess,Grant,674,674
+0513.mp4,0513,,Time,Grant,514,514
+0513.mp4,0513,,Sucess,Grant,514,514
+0521.mp4,0521,,Time,Grant,619,619
+0521.mp4,0521,,Sucess,Grant,619,619
+0522.mp4,0522,,Passive Wait,Grant,1,366
+0522.mp4,0522,,Time,Grant,418,418
+0522.mp4,0522,,Sucess,Grant,418,418
+0523.mp4,0523,,Missed Grab,Grant,164,164
+0523.mp4,0523,,Missed Grab,Grant,297,297
+0523.mp4,0523,,Missed Grab,Grant,376,376
+0523.mp4,0523,,Missed Grab,Grant,494,494
+0523.mp4,0523,,Passive Wait,Grant,1,923
+0523.mp4,0523,,Time,Grant,1010,1010
+0523.mp4,0523,,Sucess,Grant,1010,1010
+0531.mp4,0531,,Time,Grant,629,629
+0531.mp4,0531,,Sucess,Grant,629,629
+0532.mp4,0532,,Time,Grant,663,663
+0532.mp4,0532,,Sucess,Grant,663,663
+0533.mp4,0533,,Failure,Grant,337,337
+0533.mp4,0533,,Time,Grant,337,337
+0611.mp4,0611,,Safety Avoidance,Grant,54,136
+0611.mp4,0611,,Time,Grant,777,777
+0611.mp4,0611,,Sucess,Grant,777,777
+0612.mp4,0612,,Time,Grant,320,320
+0612.mp4,0612,,Sucess,Grant,320,320
+0613.mp4,0613,,Time,Grant,292,292
+0613.mp4,0613,,Sucess,Grant,292,292
+0621.mp4,0621,,Time,Grant,380,380
+0621.mp4,0621,,Sucess,Grant,380,380
+0622.mp4,0622,,Time,Grant,431,431
+0622.mp4,0622,,Sucess,Grant,431,431
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Amanuel,701,701
+0111.mp4,0111,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=113fef3c-1567-4941-a655-d6bf6ce32a0b&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Amanuel,190,190
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Amanuel,388,388
+0112.mp4,0112,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=8787ea09-b54e-4346-a6a2-c40e9c9c1ea4&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Sucess,Amanuel,2,2
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Time,Amanuel,369,369
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Failure,Amanuel,4,4
+0113.mp4,0113,https://usfedu.sharepoint.com/teams/RARELabGRP-robot-learning/_layouts/15/embed.aspx?UniqueId=03c0579a-a676-40ae-8f73-cc93d3099156&embed=%7B%22ust%22%3Afalse%2C%22hv%22%3A%22CopyEmbedCode%22%7D,Redundant Retrieval,Amanuel,100,100
+0121.mp4,0121,,Time,Amanuel,459,459
+0121.mp4,0121,,Sucess,Amanuel,442,442
+0122.mp4,0122,,Safety Avoidance,Amanuel,200,200
+0122.mp4,0122,,Time,Amanuel,448,448
+0122.mp4,0122,,Sucess,Amanuel,2,2
+0123.mp4,0123,,Time,Amanuel,461,461
+0123.mp4,0123,,Sucess,Amanuel,2,2
+0131.mp4,0131,,Time,Amanuel,1179,1179
+0131.mp4,0131,,Sucess,Amanuel,3,3
+0131.mp4,0131,,Missed Grab,Amanuel,190,280
+0132.mp4,0132,,Time,Amanuel,698,698
+0132.mp4,0132,,Redundant Retrieval,Amanuel,600,600
+0132.mp4,0132,,Failure,Amanuel,3,3
+0133.mp4,0133,,Time,Amanuel,1261,1261
+0133.mp4,0133,,Sucess,Amanuel,2,2
+0133.mp4,0133,,Slippage,Amanuel,180,247
+0211.mp4,0211,,Redundant Retrieval,Amanuel,1,1
+0211.mp4,0211,,Failure,Amanuel,5,5
+0212.mp4,0212,,Redundant Retrieval,Amanuel,100,100
+0212.mp4,0212,,Failure,Amanuel,3,3
+0213.mp4,0213,,Time,Amanuel,667,667
+0213.mp4,0213,,Sucess,Amanuel,3,3
+0221.mp4,0221,,Time,Amanuel,387,387
+0221.mp4,0221,,Sucess,Amanuel,3,3
+0222.mp4,0222,,Passive Wait,Amanuel,1,422
+0222.mp4,0222,,Time,Amanuel,466,466
+0222.mp4,0222,,Sucess,Amanuel,3,3
+0223.mp4,0223,,Time,Amanuel,516,516
+0223.mp4,0223,,Sucess,Amanuel,9,9
+0223.mp4,0223,,Passive Wait,Amanuel,1,381
+0231.mp4,0231,,Passive Wait,Amanuel,1,380
+0231.mp4,0231,,Time,Amanuel,437,437
+0231.mp4,0231,,Sucess,Amanuel,19,19
+0232.mp4,0232,,Passive Wait,Amanuel,1,549
+0232.mp4,0232,,Time,Amanuel,644,644
+0232.mp4,0232,,Sucess,Amanuel,6,6
+0233.mp4,0233,,Missed Grab,Amanuel,60,194
+0233.mp4,0233,,Time,Amanuel,805,805
+0233.mp4,0233,,Sucess,Amanuel,27,27
+0311.mp4,0311,,Time,Amanuel,468,468
+0311.mp4,0311,,Sucess,Amanuel,30,30
+0312.mp4,0312,,Time,Amanuel,1116,1116
+0312.mp4,0312,,Sucess,Amanuel,1105,1105
+0313.mp4,0313,,Time,Amanuel,773,773
+0313.mp4,0313,,Sucess,Amanuel,25,25
+0321.mp4,0321,,Passive Wait,Amanuel,1,403
+0321.mp4,0321,,Time,Amanuel,530,530
+0321.mp4,0321,,Sucess,Amanuel,17,17
+0322.mp4,0322,,Passive Wait,Amanuel,1,401
+0322.mp4,0322,,Time,Amanuel,497,497
+0322.mp4,0322,,Sucess,Amanuel,24,24
+0323.mp4,0323,,Passive Wait,Amanuel,1,374
+0323.mp4,0323,,Time,Amanuel,442,442
+0323.mp4,0323,,Sucess,Amanuel,19,19
+0331.mp4,0331,,Passive Wait,Amanuel,1,385
+0331.mp4,0331,,Time,Amanuel,505,505
+0331.mp4,0331,,Sucess,Amanuel,8,8
+0332.mp4,0332,,Failure,Amanuel,8,8
+0332.mp4,0332,,Redundant Retrieval,Amanuel,174,174
+0333.mp4,0333,,Redundant Retrieval,Amanuel,300,300
+0333.mp4,0333,,Failure,Amanuel,4,4
+0411.mp4,0411,,Time,Amanuel,1250,1250
+0411.mp4,0411,,Sucess,Amanuel,4,4
+0412.mp4,0412,,Time,Amanuel,409,409
+0412.mp4,0412,,Sucess,Amanuel,23,23
+0413.mp4,0413,,Time,Amanuel,952,952
+0413.mp4,0413,,Sucess,Amanuel,16,16
+0421.mp4,0421,,Time,Amanuel,399,399
+0421.mp4,0421,,Sucess,Amanuel,15,15
+0422.mp4,0422,,Failure,Amanuel,8,8
+0422.mp4,0422,,Drop Out of Box,Amanuel,745,745
+0423.mp4,0423,,Time,Amanuel,443,443
+0423.mp4,0423,,Sucess,Amanuel,10,10
+0431.mp4,0431,,Time,Amanuel,713,713
+0431.mp4,0431,,Missed Grab,Amanuel,185,230
+0431.mp4,0431,,Sucess,Amanuel,12,12
+0432.mp4,0432,,Redundant Retrieval,Amanuel,100,100
+0432.mp4,0432,,Failure,Amanuel,6,6
+0433.mp4,0433,,Failure,Amanuel,387,387
+0511.mp4,0511,,Time,Amanuel,701,701
+0511.mp4,0511,,Sucess,Amanuel,152,152
+0512.mp4,0512,,Redundant Retrieval,Amanuel,529,529
+0512.mp4,0512,,Failure,Amanuel,6,6
+0513.mp4,0513,,Redundant Retrieval,Amanuel,401,401
+0513.mp4,0513,,Failure,Amanuel,12,12
+0521.mp4,0521,,Time,Amanuel,626,626
+0521.mp4,0521,,Sucess,Amanuel,10,10
+0522.mp4,0522,,Time,Amanuel,432,432
+0522.mp4,0522,,Sucess,Amanuel,20,20
+0523.mp4,0523,,Missed Grab,Amanuel,400,500
+0523.mp4,0523,,Failure,Amanuel,980,980
+0523.mp4,0523,,Redundant Retrieval,Amanuel,900,958
+0531.mp4,0531,,Time,Amanuel,719,719
+0531.mp4,0531,,Sucess,Amanuel,12,12
+0532.mp4,0532,,Time,Amanuel,676,676
+0532.mp4,0532,,Sucess,Amanuel,16,16
+0533.mp4,0533,,Time,Amanuel,337,337
+0533.mp4,0533,,Sucess,Amanuel,8,8
+0611.mp4,0611,,Failure,Amanuel,71,71
+0611.mp4,0611,,Redundant Retrieval,Amanuel,600,600
+0612.mp4,0612,,Time,Amanuel,342,342
+0612.mp4,0612,,Sucess,Amanuel,14,14
+0613.mp4,0613,,Time,Amanuel,283,283
+0613.mp4,0613,,Sucess,Amanuel,21,21
+0621.mp4,0621,,Redundant Retrieval,Amanuel,200,200
+0621.mp4,0621,,Failure,Amanuel,5,5
+0622.mp4,0622,,Time,Amanuel,488,488
+0622.mp4,0622,,Sucess,Amanuel,9,9
+0622.mp4,0622,,Passive Wait,Amanuel,1,380
