@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rater Comparison with Embedded Videos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/shared.css" />
+    <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+
+<body>
+
+    <div class="app">
+        <div class="header-row">
+            <div>
+                <p class="eyebrow">Rater Comparison</p>
+                <h1>Rater Comparison with Embedded Videos</h1>
+                <p class="note">Compare rater annotations side-by-side with embedded video clips.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+            </div>
+        </div>
+
+        <div class="search-row">
+            <label class="search-box">
+                <input type="search" id="search" placeholder="Search by video filename or label..." autocomplete="off">
+                <span>🔍</span>
+            </label>
+        </div>
+
+        <div class="table-card">
+            <table id="raterTable">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Label</th>
+                        <th>Amanuel</th>
+                        <th>Grant</th>
+                        <th>Vidhi</th>
+                        <th>Video</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const colors = [
+            "#7BDFF2", "#B2F7EF", "#EFF7F6",
+            "#F7D6E0", "#F2B5D4", "#D0A3BF",
+            "#A3C4F3", "#BFD7FF", "#C3F0CA"
+        ];
+        const filenameColors = {};
+
+        function getColorForFilename(name) {
+            if (!filenameColors[name]) {
+                filenameColors[name] = colors[Object.keys(filenameColors).length % colors.length];
+            }
+            return filenameColors[name];
+        }
+
+        const searchInput = document.getElementById("search");
+
+        function filterTable() {
+            const input = searchInput.value.toLowerCase();
+            const rows = document.querySelectorAll("#raterTable tbody tr");
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(input) ? "" : "none";
+            });
+        }
+
+        searchInput.addEventListener("input", filterTable);
+
+        fetch("data/combined_rater_with_embed.csv")
+            .then(resp => resp.text())
+            .then(text => {
+                const lines = text.trim().split("\n");
+                const tbody = document.querySelector("#raterTable tbody");
+                const grouped = {};
+
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = lines[i].split(",");
+                    const filename = cols[0];
+                    const video_id = cols[1];
+                    const embed_url = cols[2];
+                    const label = cols[3];
+                    const rater = cols[4];
+                    const start = cols[5];
+                    const end = cols[6];
+
+                    const key = filename + "||" + label;
+                    if (!grouped[key]) {
+                        grouped[key] = {
+                            filename,
+                            embed_url,
+                            label,
+                            Amanuel: "NA",
+                            Grant: "NA",
+                            Vidhi: "NA"
+                        };
+                    }
+                    grouped[key][rater] = (start && end) ? `${start}-${end}` : "NA";
+                }
+
+                for (const key in grouped) {
+                    const item = grouped[key];
+                    const tr = document.createElement("tr");
+                    tr.dataset.filename = item.filename;
+                    // Use subtle background tint instead of bright color
+                    const color = getColorForFilename(item.filename);
+                    // Convert hex to rgba with low opacity for dark theme
+                    const r = parseInt(color.slice(1, 3), 16);
+                    const g = parseInt(color.slice(3, 5), 16);
+                    const b = parseInt(color.slice(5, 7), 16);
+                    tr.style.background = `rgba(${r}, ${g}, ${b}, 0.08)`;
+
+                    tr.innerHTML = `
+          <td>
+            <div class="filename-wrapper">
+              <div class="color-strip" style="background:${color}"></div>
+              ${item.filename}
+            </div>
+          </td>
+          <td>${item.label}</td>
+          <td>${item.Amanuel}</td>
+          <td>${item.Grant}</td>
+          <td>${item.Vidhi}</td>
+          <td>${item.embed_url
+                            ? `<iframe class="video-embed" src="${item.embed_url}" allowfullscreen title="${item.filename}"></iframe>`
+                            : "<span style='color: var(--text-muted); font-size: 11px;'>Video not found</span>"
+                        }</td>
+        `;
+                    tbody.appendChild(tr);
+                }
+            });
+    </script>
+
+</body>
+
+</html>

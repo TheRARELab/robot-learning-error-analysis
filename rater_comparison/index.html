@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>HRC Failure Overview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/shared.css" />
+    <link rel="stylesheet" href="assets/css/homepage.css" />
+</head>
+
+<body class="home-body">
+    <div class="home-app">
+        <header class="home-header">
+            <div>
+                <p class="eyebrow">Dashboard</p>
+                <h1>Human–Robot Collaboration Failures</h1>
+                <p class="lead">
+                    Live view of every non-neutral failure label from the rater comparison sheet.
+                    Hover a tile to preview the definition and click through to inspect details in the codebook.
+                </p>
+            </div>
+            <div class="header-actions">
+                <a class="btn" href="codebook/codebook.html">Open Codebook</a>
+                <a class="btn ghost" href="rater_comparison_embed.html">All videos</a>
+            </div>
+        </header>
+
+        <section class="toolbar">
+            <label class="search">
+                <span>🔍</span>
+                <input id="searchFail" type="search" placeholder="Search failures..." autocomplete="off" />
+            </label>
+            <div class="pill-row">
+                <div class="pill primary" id="totalCount">0 failures</div>
+                <div class="pill" id="videoCount">0 videos impacted</div>
+            </div>
+        </section>
+
+        <section>
+            <div id="failureGrid" class="failure-grid"></div>
+            <div id="emptyState" class="empty-state" hidden>
+                No failures match your search.
+            </div>
+        </section>
+    </div>
+
+    <script src="assets/js/homepage.js"></script>
+</body>
+
+</html>
