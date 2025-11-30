@@ -2,7 +2,7 @@ import pandas as pd
 """
 Cleans raw video coding CSV
 
-1. Extract participant/condition/run from filename (format: PPCR, example 0111)
+1. Sort by participant/condition/run from filename (format: PPCR, example 0111)
 2. Corrects misspelling of sucess -> success
 
 IMPORTANT: 
