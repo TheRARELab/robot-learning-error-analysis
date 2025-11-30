@@ -35,7 +35,7 @@ def main():
     df['run']         = pd.to_numeric(parsed['run_str'], errors='coerce').astype('Int64')
 
     # Correct spelling of "Success" in the 'videoLabels' column
-    #df['videoLabels'] = df['videoLabels'].fillna('').astype(str).str.replace('Sucess', 'Success', regex=False)
+    df['videoLabels'] = df['videoLabels'].fillna('').astype(str).str.replace('Sucess', 'Success', regex=False)
 
     # Order rows by participant → condition → run
     df.sort_values(by=['participant', 'condition', 'run'], inplace=True, ignore_index=True)
