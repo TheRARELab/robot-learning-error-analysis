@@ -20,13 +20,13 @@ def main():
 
     df = pd.read_csv(input_path)
 
-    # Ensure filename is a clean string and remove any trailing .mp4
+    # Ensure filename is a clean string and remove any trailing .mp4 (do NOT add a new column)
     df['filename'] = df['filename'].astype(str).str.strip()
-    df['filename_noext'] = df['filename'].str.replace(r'\.mp4$', '', regex=True)
+    filename_noext = df['filename'].str.replace(r'\.mp4$', '', regex=True)
 
     # Parse filename_noext into participant (2 digits), condition (1 digit), run (1 digit)
     pattern = r'^(\d{2})(\d)(\d)$'
-    parsed = df['filename_noext'].str.extract(pattern)
+    parsed = filename_noext.str.extract(pattern)
     parsed.columns = ['participant_str', 'condition_str', 'run_str']
     
     # Replace participant, condition, run
@@ -35,11 +35,12 @@ def main():
     df['run']         = pd.to_numeric(parsed['run_str'], errors='coerce').astype('Int64')
 
     # Correct spelling of "Success" in the 'videoLabels' column
-    df['videoLabels'] = df['videoLabels'].fillna('').astype(str).str.replace('Sucess', 'Success', regex=False)
+    #df['videoLabels'] = df['videoLabels'].fillna('').astype(str).str.replace('Sucess', 'Success', regex=False)
 
     # Order rows by participant → condition → run
     df.sort_values(by=['participant', 'condition', 'run'], inplace=True, ignore_index=True)
 
+    # Write cleaned output CSV
     df.to_csv(output_path, index=False)
     print(f"Processing complete. File saved to {output_path}")
 
