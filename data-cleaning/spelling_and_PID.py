@@ -1,8 +1,8 @@
 import pandas as pd
 """
-This script cleans the video coding data
+Cleans raw video coding CSV
 
-1. Corrects Participants column by extracting PID from filename
+1. Extract participant/condition/run from filename (format: PPCR, example 0111)
 2. Corrects misspelling of sucess -> success
 
 IMPORTANT: 
@@ -10,23 +10,38 @@ Run this script before attempting to run the scripts to convert to JASP format (
 
 """
 # --- To run this script yourself ---
-# 1. Place your raw CSV ("rating_252.csv") in the same directory.
+# 1. Place your raw CSV ("rating_raw.csv") in the same directory.
 # 2. Change the 'input_path' and 'output_path' variables below.
 # 3. Run the script from your terminal: python spelling_and_PID.py
 
-input_path = 'rating_252.csv'
-output_path = 'rating_252_updated.csv'
+def main():
+    input_path = 'rating_raw.csv'
+    output_path = 'rating_raw.csv'
 
-df = pd.read_csv(input_path)
+    df = pd.read_csv(input_path)
 
-# 1. Update 'participant' column based on the first 2 digits of 'filename'
-df['participant'] = df['filename'].astype(str).str[:2].astype(int)
+    # Ensure filename is a clean string and remove any trailing .mp4
+    df['filename'] = df['filename'].astype(str).str.strip()
+    df['filename_noext'] = df['filename'].str.replace(r'\.mp4$', '', regex=True)
 
-# 2. Correct spelling of "Success" in the 'videoLabels' column
-df['videoLabels'] = df['videoLabels'].str.replace('Sucess', 'Success')
+    # Parse filename_noext into participant (2 digits), condition (1 digit), run (1 digit)
+    pattern = r'^(\d{2})(\d)(\d)$'
+    parsed = df['filename_noext'].str.extract(pattern)
+    parsed.columns = ['participant_str', 'condition_str', 'run_str']
+    
+    # Replace participant, condition, run
+    df['participant'] = pd.to_numeric(parsed['participant_str'], errors='coerce').astype('Int64')
+    df['condition']   = pd.to_numeric(parsed['condition_str'], errors='coerce').astype('Int64')
+    df['run']         = pd.to_numeric(parsed['run_str'], errors='coerce').astype('Int64')
 
-# Save the final processed file
+    # Correct spelling of "Success" in the 'videoLabels' column
+    df['videoLabels'] = df['videoLabels'].fillna('').astype(str).str.replace('Sucess', 'Success', regex=False)
 
-df.to_csv(output_path, index=False)
+    # Order rows by participant → condition → run
+    df.sort_values(by=['participant', 'condition', 'run'], inplace=True, ignore_index=True)
 
-print(f"Processing complete. File saved to {output_path}")
+    df.to_csv(output_path, index=False)
+    print(f"Processing complete. File saved to {output_path}")
+
+if __name__ == '__main__':
+    main()
