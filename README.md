@@ -4,17 +4,17 @@
 ```
 robot-learning-error-analysis/
 ├── README.md
-├── data_32_participants.csv
+├── data_32_participants_long.csv
+├── data_32_participants_wide.csv
 ├── hypothesis-testing/
 │   ├── h1
 │   ├── h2
 │   └── h3
 ├── data-cleaning/
 │   ├── spelling_and_PID.py
-│   ├── rating_252_updated.csv
 │   └── rating_252.csv
 ├── inter-rater-reliability/
-│   ├── 
+│   ├── to_do.csv
 │   ├── 
 │   └── 
 ```
@@ -24,7 +24,7 @@ robot-learning-error-analysis/
 # spelling_and_PID.py
 
 Purpose
-- Fix participant IDs and correct "Sucess" → "Success" in videoLabels.
+- Sort data and correct "Sucess" → "Success" in videoLabels.
 
 Usage
 ```
@@ -34,8 +34,8 @@ python spelling_and_PID.py
 ```
 
 Files
-- Input (default): rating_252.csv
-- Output (default): rating_252_updated.csv
+- Input (default): rating_raw.csv
+- Output (default): rating_raw.csv
 
 Notes
 - Run this before converting to JASP format (to_long_JASP.py.)
