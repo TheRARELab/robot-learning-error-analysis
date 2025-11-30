@@ -4,10 +4,19 @@
 ```
 robot-learning-error-analysis/
 ├── README.md
-├── data_cleaning/
+├── data_32_participants.csv
+├── hypothesis-testing/
+│   ├── h1
+│   ├── h2
+│   └── h3
+├── data-cleaning/
 │   ├── spelling_and_PID.py
 │   ├── rating_252_updated.csv
 │   └── rating_252.csv
+├── inter-rater-reliability/
+│   ├── 
+│   ├── 
+│   └── 
 ```
 
 
