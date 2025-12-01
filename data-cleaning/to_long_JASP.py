@@ -19,8 +19,8 @@ def main():
     # 2. Change the 'input_file' and 'output_file' variables below.
     # 3. Run the script from your terminal: python to_long_JASP.py
 
-    input_file = "test_9_raw.csv"
-    output_file = "test_9_participants_long.csv"
+    input_file = "rating_raw.csv"
+    output_file = "data_32_participants_long.csv"
     print(f"Running cleaning script on '{input_file}'...")
 
     try:
