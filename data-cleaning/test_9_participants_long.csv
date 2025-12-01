@@ -1,0 +1,10 @@
+PID,Condition,Trial,Completion_Time_sec,Task_Success,Safety_Conflict_count,Safety_Avoidance_count,Passive_Wait_sec,Binary_Passive_wait,Redundant_Retrieval_count,Task_Model_Uncertainty_count,Capability_Miscalibration_count,Missed_Grab_count,Slippage_count
+1,Human-Human,1,16.666666666666668,0,1,0,0.0,0,0,0,0,0,0
+2,Human-ACT,3,20.0,0,0,1,0.0,0,0,0,0,0,0
+3,Human-Diffusion,2,23.333333333333332,1,0,0,3.3333333333333335,1,0,0,0,0,0
+4,Human-Human,2,26.666666666666668,0,0,0,0.0,1,0,0,0,0,0
+5,Human-ACT,1,30.0,0,0,0,0.0,0,1,0,0,0,0
+6,Human-Human,1,33.333333333333336,0,0,0,0.0,0,0,1,0,0,0
+7,Human-ACT,1,36.666666666666664,0,0,0,0.0,0,0,0,1,0,0
+8,Human-ACT,2,40.0,0,0,0,0.0,0,0,0,0,1,0
+9,Human-Diffusion,3,43.333333333333336,0,0,0,0.0,0,0,0,0,0,1
