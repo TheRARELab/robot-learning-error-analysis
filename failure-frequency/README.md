@@ -1,11 +1,11 @@
-# Failure frequency extraction and plotting
+## Failure frequency extraction and plotting
 
 This folder holds the code to turn raw ratings into failure-frequency plots.
 
-## Inputs
+### Inputs
 - `../rating_raw.csv` (at repo root)
 
-## Steps
+### Steps
 1) Build failure counts per condition (Python 3 + pandas):
    ```bash
    cd failure-types
