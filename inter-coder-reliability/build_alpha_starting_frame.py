@@ -165,8 +165,10 @@ def build_matrix_onset_only(csv_dir: Path, glob_pat: str, window: int, drop_mode
             last_global[v] = max(last_global[v], int(lf))
     all_videos = sorted(all_videos, key=natkey)
 
-    # Label coding
+    # Label coding (frozen so codes stay stable across windows/runs)
     label_to_code = build_label_map(coder_segments)
+    frozen_label_to_code = dict(label_to_code)
+    unknown_warned = set()
 
     rows, frame_map = [], []
 
@@ -190,11 +192,12 @@ def build_matrix_onset_only(csv_dir: Path, glob_pat: str, window: int, drop_mode
                 # collect all events across coders for this label
                 evs = []
                 for cid in coder_ids:
-                    for onset in onsets_by_label[cid].get(lab, []):
-                        evs.append({"coder": cid, "onset": onset})
+                    for idx, onset in enumerate(onsets_by_label[cid].get(lab, [])):
+                        evs.append({"coder": cid, "onset": onset, "idx": idx})
                 if not evs:
                     continue
                 clusters = cluster_onsets(evs, window=window)
+                replacements = defaultdict(list)  # cid -> list[(idx, canon)]
                 # Only snap multi-rater clusters; canonical onset = round(median)
                 for cl in clusters:
                     coders_here = {e["coder"] for e in cl}
@@ -202,31 +205,33 @@ def build_matrix_onset_only(csv_dir: Path, glob_pat: str, window: int, drop_mode
                         continue
                     canon = int(np.round(np.median([e["onset"] for e in cl])))
                     canon = max(1, min(lastf, canon))
-                    # replace each involved onset with the canonical onset
-                    # (de-duplicate later to avoid double marks)
+                    # record canonical onset for the exact indexed events in the cluster
                     for e in cl:
-                        cid = e["coder"]
-                        # replace the closest onset equal to e['onset']
-                        lst = onsets_by_label[cid][lab]
-                        # remove one instance of e['onset'] (not all), then append canon
-                        # (handles duplicate identical onsets if coder has repeated events)
-                        try:
-                            lst.remove(e["onset"])
-                        except ValueError:
-                            pass
-                        lst.append(canon)
+                        replacements[e["coder"]].append((e["idx"], canon))
 
-                # de-duplicate within coder for this label (multiple snapped to same frame)
+                # apply replacements after clustering so indices remain valid
                 for cid in coder_ids:
-                    if lab in onsets_by_label[cid]:
-                        onsets_by_label[cid][lab] = sorted(set(onsets_by_label[cid][lab]))
+                    lst = onsets_by_label[cid].get(lab)
+                    if not lst:
+                        continue
+                    lst = list(lst)
+                    for idx, new_onset in replacements.get(cid, []):
+                        if 0 <= idx < len(lst):
+                            lst[idx] = new_onset
+                    # de-duplicate within coder for this label (multiple snapped to same frame)
+                    onsets_by_label[cid][lab] = sorted(set(lst))
 
         # Rasterize ONSETS ONLY (single frames)
         block_cols = []
         for cid in coder_ids:
             vec = np.zeros(lastf, dtype=int)  # 0 = unlabeled
             for lab, starts in onsets_by_label[cid].items():
-                code = label_to_code.setdefault(lab, max(label_to_code.values(), default=0) + 1)
+                code = frozen_label_to_code.get(lab)
+                if code is None:
+                    if lab not in unknown_warned:
+                        print(f"[WARN] Unknown label '{lab}' in video '{v}', coder '{cid}'. Mapping to 0.")
+                        unknown_warned.add(lab)
+                    code = 0
                 for s in starts:
                     s = max(1, min(lastf, int(s)))
                     # If multiple labels hit same frame (rare), pick max code deterministically
@@ -252,7 +257,7 @@ def build_matrix_onset_only(csv_dir: Path, glob_pat: str, window: int, drop_mode
     df_jasp_f = df_jasp[keep_mask].reset_index(drop=True)
     frame_index_jasp = frame_index_df[keep_mask].reset_index(drop=True)
 
-    return M, frame_index_df, coder_ids, label_to_code, df_jasp_f, frame_index_jasp
+    return M, frame_index_df, coder_ids, frozen_label_to_code, df_jasp_f, frame_index_jasp
 
 # -------------------- R helpers --------------------
 def compute_alpha_with_r(matrix_df: pd.DataFrame, rscript: str) -> float | None:
