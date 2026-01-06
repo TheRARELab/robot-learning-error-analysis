@@ -7,7 +7,7 @@ import sys
     required for JASP Paired T-Tests and Repeated Measures ANOVA.
     
     Transformations applied based on the paper's methodology:
-    1. Safety: Calculates 'Has_Incident' (binary) if any conflict/avoidance/redundancy occurred.
+    1. Safety: Calculates 'Has_Incident' (binary) if any conflict/avoidance occurred.
     2. Time: Filters 0s and applies Log transformation (ln).
     3. Aggregation: Averages metrics per Participant & Condition.
 
@@ -34,11 +34,10 @@ def main():
         return
 
     # --- 1. Define Safety Incidents ---
-    # The paper defines incidents as simultaneous access, redundant retrievals, or space conflicts
+    # The paper defines incidents as safety conflicts and avoidances
     try:
         df['Total_Incidents'] = (
             df['Safety_Conflict_count'] + 
-            df['Redundant_Retrieval_count'] + 
             df['Safety_Avoidance_count']
         )
         # Create binary flag: Did an incident occur in this trial? (1 = Yes, 0 = No)
