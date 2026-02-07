@@ -1,4 +1,0 @@
-Coders: ['Amanuel_50', 'Vidhi_50']
-Labels map: {'none': 0, 'Drop Out of Box': 1, 'Lack Capability Reminder': 2, 'Missed Grab': 3, 'Passive Wait': 4, 'Redundant Retrieval': 5, 'Safety Avoidance': 6, 'Safety Conflict': 7, 'Slippage': 8}
-Matrix shape (items×raters): (29367, 2)
-Krippendorff's α (nominal): 0.055
