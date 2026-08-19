@@ -1,0 +1,20 @@
+failure,condition,frequency
+Passive Wait,1,2
+Passive Wait,2,17
+Passive Wait,3,16
+Redundant Retrieval,1,2
+Redundant Retrieval,2,9
+Redundant Retrieval,3,10
+Missed Grab,2,5
+Missed Grab,3,9
+Capability Miscalibration,2,8
+Capability Miscalibration,3,5
+Slippage,2,6
+Slippage,3,7
+Task Model Uncertainty,1,1
+Task Model Uncertainty,2,9
+Task Model Uncertainty,3,3
+Safety Avoidance,2,7
+Safety Avoidance,3,4
+Safety Conflict,2,4
+Safety Conflict,3,3
