@@ -1,0 +1,7 @@
+metric,condition,n,mean,sd,se,ci_low,ci_high
+completion_time_sec,HH,32,23.3095,5.9422,1.0504,21.2507,25.3684
+completion_time_sec,ACT,32,16.6267,5.9217,1.0468,14.575,18.6785
+completion_time_sec,Diffusion,32,18.9753,6.4696,1.1437,16.7337,21.2169
+success_rate,HH,32,0.9896,0.0589,0.0104,0.9692,1.01
+success_rate,ACT,32,0.8125,0.223,0.0394,0.7352,0.8898
+success_rate,Diffusion,32,0.75,0.254,0.0449,0.662,0.838
