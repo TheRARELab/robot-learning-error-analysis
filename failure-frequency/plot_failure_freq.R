@@ -3,19 +3,36 @@
 library(tidyverse)
 library(ggtext)
 library(ggplot2)
-theme_set(theme_bw(base_size = 8, base_family = "DejaVu Sans"))
+# Figure text is set in Times New Roman to match the paper. Times New Roman
+# itself ships with Windows/Office; on Linux the metric-compatible clones below
+# are used instead, in order of preference.
+pick_font <- function(candidates = c("Times New Roman", "Tinos",
+                                     "Nimbus Roman", "Liberation Serif")) {
+  installed <- tryCatch(unique(systemfonts::system_fonts()$family),
+                        error = function(e) character())
+  hit <- candidates[candidates %in% installed]
+  if (length(hit)) hit[1] else candidates[1]
+}
+plot_font <- pick_font()
+theme_set(theme_bw(base_size = 8, base_family = plot_font))
+
+# Explicit font override for all plot text to keep consistent paper styling.
+update_geom_defaults("text", list(family = plot_font))
+update_geom_defaults("label", list(family = plot_font))
 
 # 1. Read frequencies per failure x condition --------------------------
 freq_by_cond <- readr::read_csv(
   "failure_freq_by_condition.csv",
   show_col_types = FALSE
 ) %>%
+  # drop the Human-Human baseline condition
+  dplyr::filter(condition != 1) %>%
   mutate(
     # make sure condition is a factor for consistent ordering & colors
     condition = factor(
       condition,
-      levels = c(1, 2, 3),
-      labels = c("Human-Human", "Human-ACT", "Human-Diffussion")
+      levels = c(2, 3),
+      labels = c("Human-ACT", "Human-Diffusion")
     ),
     # avoid NA warnings in geoms
     frequency = tidyr::replace_na(frequency, 0L)
@@ -74,7 +91,10 @@ p <- ggplot(
   plot_df,
   aes(x = failure, y = frequency, fill = condition)
 ) +
-  geom_col(width = 0.7, colour = "black", position = position_stack(reverse = TRUE)) +
+  geom_col(
+    width = 0.7, colour = "grey20", linewidth = 0.3,
+    position = position_stack(reverse = TRUE)
+  ) +
   # Condition-wise counts in each coloured segment
   geom_text(
     data = segment_label_df,
@@ -82,6 +102,7 @@ p <- ggplot(
     position = position_stack(vjust = 0.5, reverse = TRUE),
     colour = "black",
     fontface = "bold",
+    family = plot_font,
     size = 2.6
   ) +
   # Total count at the right edge of each bar
@@ -91,6 +112,7 @@ p <- ggplot(
     aes(x = failure, y = total_count, label = total_count),
     hjust = -0.2,
     fontface = "bold",
+    family = plot_font,
     size = 2.6
   ) +
   coord_flip(clip = "off") +
@@ -98,33 +120,43 @@ p <- ggplot(
   scale_fill_manual(
     name = "Condition",
     values = c(
-      "Human-Human" = "#FBB4AE",      # Pastel1 pink
       "Human-ACT" = "#B3CDE3",        # Pastel1 blue
-      "Human-Diffussion" = "#CCEBC5"  # Pastel1 green
+      "Human-Diffusion" = "#CCEBC5"  # Pastel1 green
     )
   ) +
   scale_y_continuous(
-    expand = expansion(mult = c(0, 0.25), add = c(0, 2)),  # more room for totals/axis tick
+    breaks = seq(0, 35, by = 5),
+    expand = expansion(mult = c(0, 0.04), add = c(0, 1)),  # just enough room for the total labels
     name   = "Frequency of Failures"
   ) +
   scale_x_discrete(labels = setNames(axis_labels$axis_label, axis_labels$failure)) +
   labs(x = NULL) +
-  theme_bw(base_size = 8, base_family = "DejaVu Sans") +
+  theme_bw(base_size = 8, base_family = plot_font) +
   theme(
-    text = element_text(),
-    axis.title.x = element_text(size = 10),
-    axis.text.x  = element_text(size = 7),
-    axis.text.y  = ggtext::element_markdown(size = 7, lineheight = 1.05),
-    legend.title = element_text(size = 8, face = "bold"),
-    legend.text  = element_text(size = 7),
-    legend.position = c(0.68, 0.5),
+    axis.title.x = element_text(size = 9, margin = margin(t = 4), family = plot_font),
+    axis.text.x  = element_text(size = 7, colour = "grey20", family = plot_font),
+    axis.text.y  = ggtext::element_markdown(size = 7, lineheight = 1.15, family = plot_font),
+    axis.line.x  = element_line(colour = "grey20", linewidth = 0.3),
+    axis.ticks.x = element_line(colour = "grey20", linewidth = 0.3),
+    axis.ticks.y = element_blank(),
+    legend.title = element_text(size = 8, face = "bold", family = plot_font),
+    legend.text  = element_text(size = 7, family = plot_font),
     legend.justification = c("left", "center"),
+    legend.key.size    = unit(9, "pt"),
+    legend.background  = element_rect(fill = "white", colour = NA),
+    legend.margin      = margin(2, 4, 2, 4),
     panel.grid.major.y = element_blank(),
     panel.grid.major.x = element_blank(),
     panel.grid.minor   = element_blank(),
     panel.border       = element_blank(),
-    plot.margin        = margin(0, 10, 0, 0, unit = "pt")  # extra right padding for axis ticks
-  )
+    plot.margin        = margin(2, 12, 2, 2, unit = "pt")  # right padding for the total labels
+  ) +
+  # legend inside the empty area at mid-right (API changed in ggplot2 3.5)
+  if (utils::packageVersion("ggplot2") >= "3.5.0") {
+    theme(legend.position = "inside", legend.position.inside = c(0.62, 0.45))
+  } else {
+    theme(legend.position = c(0.62, 0.45))
+  }
 
 # 5. Save as vector PDF -----------------------------------------------
 outfile <- "failure_frequency_stacked_by_condition.pdf"
