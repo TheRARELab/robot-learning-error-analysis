@@ -40,10 +40,11 @@ bf_df <- tribble(
 # 3. One reusable bar-chart builder ------------------------------------
 bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
   span <- y_max - y_min
+  label_offset <- span * 0.026
   brackets <- bf_df %>%
     filter(metric == !!metric) %>%
     mutate(
-      y     = max(df$ci_high) + span * (0.06 + 0.10 * (tier - 1)),
+      y     = max(df$ci_high) + span * (0.13 + 0.10 * (tier - 1)),
       y_lab = y + span * 0.018,
       tick  = span * 0.028
     )
@@ -64,10 +65,10 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
       aes(ymin = ci_low, ymax = ci_high),
       width = 0.15, colour = "black", linewidth = 0.7
     ) +
-    # value label beside the upper whisker, as in the template figure
+    # value label centered directly above the CI indicator, not above the bar body
     geom_text(
-      aes(y = ci_high, label = sprintf(value_fmt, mean)),
-      nudge_x = 0.23, hjust = 0, vjust = 0.4, size = 3.1, colour = "black",
+      aes(y = ci_high + label_offset, label = sprintf(value_fmt, mean)),
+      hjust = 0.5, vjust = 0, size = 3.1, colour = "black",
       family = plot_font
     ) +
     # Bayes-factor brackets
@@ -89,7 +90,7 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
       breaks = y_breaks,
       expand = expansion(mult = c(0, 0))
     ) +
-    coord_cartesian(ylim = c(y_min, y_max)) +
+    coord_cartesian(ylim = c(y_min, y_max), clip = "off") +
     labs(x = NULL) +
     theme_grey(base_size = 9, base_family = plot_font) +
     theme(
@@ -110,7 +111,7 @@ p_success <- bar_plot(
   value_fmt = "%.2f",
   y_breaks  = seq(0, 1, by = 0.2),
   y_min     = 0,
-  y_max     = 1.30
+  y_max     = 1.45
 )
 
 # 5. Completion time (Fig. 4) ------------------------------------------
@@ -121,7 +122,7 @@ p_time <- bar_plot(
   value_fmt = "%.1f",
   y_breaks  = seq(0, 30, by = 5),
   y_min     = 0,
-  y_max     = 34
+  y_max     = 37
 )
 
 # 6. Save as vector PDFs -----------------------------------------------
