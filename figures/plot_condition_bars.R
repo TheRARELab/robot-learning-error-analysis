@@ -93,9 +93,8 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
     labs(x = NULL) +
     theme_grey(base_size = 9, base_family = plot_font) +
     theme(
-      axis.title.y = element_text(size = 9, colour = "grey20", margin = margin(r = 5)),
-      axis.text.x  = element_text(margin = margin(t = 4)),
-      axis.text    = element_text(size = 8, colour = "grey30"),
+      axis.title.y = element_text(size = 8),
+      axis.text    = element_text(size = 8),
       panel.grid.major.x = element_blank(),
       panel.grid.minor.x = element_blank(),
       plot.margin  = margin(0, 0, 0, 0.05, unit = "cm"),
@@ -129,17 +128,10 @@ p_time <- bar_plot(
 save_pdf <- function(plot, file, width, height) {
   ggsave(
     filename = file, plot = plot, device = cairo_pdf,
-    width = width, height = height, units = "in", dpi = 300
+    width = width, height = height, units = "in"
   )
   message("Wrote ", file)
 }
 
 save_pdf(p_success, "success_rate_by_condition_bar.pdf", 3, 2.5)
 save_pdf(p_time,    "completion_time_by_condition_bar.pdf", 3, 2.5)
-
-# Optional side-by-side version (skipped if patchwork is not installed)
-if (requireNamespace("patchwork", quietly = TRUE)) {
-  combined <- patchwork::wrap_plots(p_success, p_time, nrow = 1) +
-    patchwork::plot_annotation(tag_levels = "a")
-  save_pdf(combined, "success_and_time_by_condition_bar.pdf", width = 6.8, height = 3.1)
-}
