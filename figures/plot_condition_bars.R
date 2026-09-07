@@ -22,12 +22,6 @@ cond_labels <- c(
   "Diffusion" = "Human-Diffusion"
 )
 
-cond_colours <- c(
-  "HH"        = "#FBB4AE",  # Pastel1 red (human-human baseline)
-  "ACT"       = "#B3CDE3",  # Pastel1 blue
-  "Diffusion" = "#CCEBC5"   # Pastel1 green
-)
-
 # 2. Bayes factors reported in the paper (Sec. 5.1) ---------------------
 # Only conclusive comparisons are annotated. The ACT vs Diffusion contrasts are
 # anecdotal in both measures (success BF10 = 2.795; time BF01 = 2.150) and are
@@ -38,7 +32,7 @@ cond_colours <- c(
 bf_df <- tribble(
   ~metric,               ~x1, ~x2, ~tier, ~label,
   "success_rate",          1,   2,     1, "BF\u2081\u2080 = 549",
-  "success_rate",          1,   3,     2, "BF\u2081\u2080 = 4,629",
+  "success_rate",          1,   3,     2, "BF\u2081\u2080 = 4629",
   "completion_time_sec",   1,   2,     1, "BF\u2081\u2080 = 353.539",
   "completion_time_sec",   1,   3,     2, "BF\u2081\u2080 = 3.187"
 )
@@ -90,7 +84,6 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
       family = plot_font
     ) +
     scale_x_discrete(labels = cond_labels) +
-    scale_fill_manual(values = cond_colours, guide = "none") +
     scale_y_continuous(
       name   = y_label,
       breaks = y_breaks,
@@ -105,7 +98,8 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
       axis.text    = element_text(size = 8, colour = "grey30"),
       panel.grid.major.x = element_blank(),
       panel.grid.minor.x = element_blank(),
-      plot.margin  = margin(6, 8, 4, 4, unit = "pt")
+      plot.margin  = margin(0, 0, 0, 0.05, unit = "cm"),
+      legend.position = "none"
     )
 }
 
@@ -132,7 +126,7 @@ p_time <- bar_plot(
 )
 
 # 6. Save as vector PDFs -----------------------------------------------
-save_pdf <- function(plot, file, width = 3.5, height = 3.1) {
+save_pdf <- function(plot, file, width, height) {
   ggsave(
     filename = file, plot = plot, device = cairo_pdf,
     width = width, height = height, units = "in", dpi = 300
@@ -140,8 +134,8 @@ save_pdf <- function(plot, file, width = 3.5, height = 3.1) {
   message("Wrote ", file)
 }
 
-save_pdf(p_success, "success_rate_by_condition_bar.pdf")
-save_pdf(p_time,    "completion_time_by_condition_bar.pdf")
+save_pdf(p_success, "success_rate_by_condition_bar.pdf", 3, 2.5)
+save_pdf(p_time,    "completion_time_by_condition_bar.pdf", 3, 2.5)
 
 # Optional side-by-side version (skipped if patchwork is not installed)
 if (requireNamespace("patchwork", quietly = TRUE)) {
