@@ -65,10 +65,11 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
       aes(ymin = ci_low, ymax = ci_high),
       width = 0.15, colour = "black", linewidth = 0.7
     ) +
-    # value label centered directly above the CI indicator, not above the bar body
+    # value label just above the bar's top-right corner
     geom_text(
-      aes(y = ci_high + label_offset, label = sprintf(value_fmt, mean)),
-      hjust = 0.5, vjust = 0, size = 3.1, colour = "black",
+      aes(y = mean + label_offset, label = sprintf(value_fmt, mean)),
+      position = position_nudge(x = 0.34),
+      hjust = 1, vjust = 0, size = 3.1, colour = "black",
       family = plot_font
     ) +
     # Bayes-factor brackets
