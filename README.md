@@ -7,10 +7,9 @@
 [![Video](https://img.shields.io/badge/Video-Watch-red?logo=youtube)](VIDEO_URL)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=githubpages)](PROJECT_PAGE_URL)
 
-<img width="1282" height="819" alt="image" src="https://github.com/user-attachments/assets/0498e99b-021f-4bc7-8e22-725d084f7aff" />
-
-
 This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
+
+<img width="1282" height="819" alt="image" src="https://github.com/user-attachments/assets/0498e99b-021f-4bc7-8e22-725d084f7aff" />
 
 ## Reproducing the results
 
