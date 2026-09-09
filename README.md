@@ -3,10 +3,10 @@
 Code, data, trained policies, annotations, and analysis files for reproducing the experiments and results reported in our paper.
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-red?logo=adobeacrobatreader)](PAPER_URL)
-[![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](FAILURE_TAXONOMY_URL)
-[![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-yellow?logo=huggingface)](DATASET_URL)
-[![Models](https://img.shields.io/badge/Models-HuggingFace-yellow?logo=huggingface)](MODELS_URL)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=githubpages)](PROJECT_PAGE_URL)
+[![Dataset](https://img.shields.io/badge/Dataset-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
+[![Models](https://img.shields.io/badge/Models-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
+[![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](https://huggingface.co/spaces/therarelab/Codebook)
 
 ## Repository contents
 
@@ -79,6 +79,8 @@ Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to 
 
 LeRobot-format teleoperation demonstrations collected with the `so101_follower` arm at 30 FPS. Each task contains 50 episodes.
 
+**[Download dataset](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)**
+
 | Directory | Task | Frames | Size |
 |---|---|---:|---:|
 | `bottles_red_green/` | Retrieve both bottles | 27,432 | 439 MB |
@@ -94,6 +96,8 @@ Each directory contains:
 ## Policy checkpoints
 
 The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as LeRobot 0.3.4 float32 `safetensors` state dictionaries.
+
+**[Download model checkpoints](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)**
 
 | File | Policy | Parameters | Size | Vision backbone |
 |---|---|---:|---:|---|
