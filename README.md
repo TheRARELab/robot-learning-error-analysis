@@ -1,11 +1,12 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
+[![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](ARXIV_URL)
+[![Failure Taxonomy](https://img.shields.io/badge/Failure%20Taxonomy-Space-FFD21E?logo=huggingface&logoColor=000000)](https://huggingface.co/spaces/therarelab/Codebook)
+[![Dataset](https://img.shields.io/badge/Dataset-Download-2da44e?logo=github&logoColor=white)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
+[![Models](https://img.shields.io/badge/Models-Download-2da44e?logo=github&logoColor=white)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
+[![Video](https://img.shields.io/badge/Video-Watch-FF0000?logo=youtube&logoColor=white)](VIDEO_URL)
+[![Project Page](https://img.shields.io/badge/Project-Page-0969da?logo=githubpages&logoColor=white)](PROJECT_PAGE_URL)
 
-[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv)](PAPER_URL)
-[![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](https://huggingface.co/spaces/therarelab/Codebook)
-[![Dataset](https://img.shields.io/badge/Dataset-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
-[![Models](https://img.shields.io/badge/Models-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
-[![Video](https://img.shields.io/badge/Video-Watch-red?logo=youtube)](VIDEO_URL)
-[![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=githubpages)](PROJECT_PAGE_URL)
+
 
 This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
 
