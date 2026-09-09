@@ -1,6 +1,6 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-red?logo=adobeacrobatreader)](PAPER_URL)
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv)](PAPER_URL)
 [![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](https://huggingface.co/spaces/therarelab/Codebook)
 [![Dataset](https://img.shields.io/badge/Dataset-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
 [![Models](https://img.shields.io/badge/Models-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
@@ -9,7 +9,7 @@
 
 This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
 
-<img width="1282" height="819" alt="image" src="https://github.com/user-attachments/assets/0498e99b-021f-4bc7-8e22-725d084f7aff" />
+<!-- <img width="700" alt="image" src="https://github.com/user-attachments/assets/0498e99b-021f-4bc7-8e22-725d084f7aff" /> -->
 
 ## Reproducing the results
 
