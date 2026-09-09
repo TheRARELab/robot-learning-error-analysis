@@ -86,7 +86,7 @@ Each directory contains:
 
 ## Policy checkpoints
 
-The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as LeRobot 0.3.4 float32 `safetensors` state dictionaries.
+The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as float32 `safetensors` state dictionaries.
 
 **[Download model checkpoints](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)**
 
