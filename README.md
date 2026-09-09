@@ -1,8 +1,6 @@
-# Human–Robot Collaboration Failures in Generative Visuomotor Models (RSS 2026 submission artifact)
+# Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
 
 The repository contains the data-processing scripts, rating exports, and analysis files needed to reproduce the result from the paper.
-
-## Quickstart
 
 ### 1) Build cleaned long + wide tables (Python)
 
@@ -54,3 +52,27 @@ Outputs:
 ## JASP analyses
 
 Open the `.jasp` files in `hypotheses/` with JASP for the emperical tests.
+
+
+# Datasets
+
+LeRobot-format teleoperation demos on the `so101_follower` arm, 30 fps, 50 episodes each.
+
+| Directory | Task | Frames | Size |
+|---|---|---|---|
+| `bottles_red_green/` | Both bottles | 27,432 | 439M |
+| `bottle_red_left/` | Red bottle, left | 31,130 | 461M |
+| `bottle_green_right/` | Green bottle, right | 17,075 | 276M |
+
+Each directory holds `data/` (parquet), `videos/` (mp4), and `meta/` (`info.json`, episode stats).
+
+
+# Policy checkpoints
+
+The two policies deployed in the study, as LeRobot 0.3.4 float32 `safetensors` state dicts weights. Both were trained on the dataset described under dataset folder. Together they are 1.2 GB.
+
+| File | Policy | Parameters | Size | Vision backbone |
+| --- | --- | --- | --- | --- |
+| `ACT.safetensors` | ACT (chunk 100, 512-wide transformer, VAE encoder = 17.3 M of the total and inert at inference) | 51,668,662 | 206,701,072 B | ResNet-18, 11.19 M, ImageNet-init, shared by both camera views |
+| `Diffusion.safetensors` | Diffusion (512x1024x2048 U-Net = 255.4 M, five times the whole ACT policy) | 266,622,824 | 1,066,517,744 B | ResNet-18, 11.18 M, from scratch, shared by both camera views |
+
