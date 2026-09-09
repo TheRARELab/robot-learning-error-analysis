@@ -1,27 +1,18 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
 
-Code, data, trained policies, annotations, and analysis files for reproducing the experiments and results reported in our paper.
-
 [![Paper](https://img.shields.io/badge/Paper-PDF-red?logo=adobeacrobatreader)](PAPER_URL)
-[![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=githubpages)](PROJECT_PAGE_URL)
+[![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](https://huggingface.co/spaces/therarelab/Codebook)
 [![Dataset](https://img.shields.io/badge/Dataset-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
 [![Models](https://img.shields.io/badge/Models-Download-yellow?logo=github)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
-[![Failure Taxonomy](https://img.shields.io/badge/Failure-Taxonomy-green)](https://huggingface.co/spaces/therarelab/Codebook)
+[![Video](https://img.shields.io/badge/Video-Watch-red?logo=youtube)](VIDEO_URL)
+[![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=githubpages)](PROJECT_PAGE_URL)
 
-## Repository contents
 
-This repository contains:
-
-- data-processing and preprocessing scripts;
-- human failure annotations and rating exports;
-- inter-rater reliability analysis;
-- JASP files for hypothesis testing;
-- datasets used to train the visuomotor policies; and
-- ACT and Diffusion Policy checkpoints deployed in the human–robot collaboration study.
+This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
 
 ## Reproducing the analysis
 
-### 1. Build cleaned long and wide datasets
+### 1. Build JASP inputs for analysis
 
 From the repository root:
 
@@ -71,7 +62,7 @@ Outputs:
 - `inter-rater-reliability/out/alpha_by_window.csv`
 - `inter-rater-reliability/out/alpha_by_window.png`
 
-### 4. JASP analyses
+### 4. For hypotheses testing
 
 Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to reproduce the empirical hypothesis tests reported in the paper.
 
