@@ -10,7 +10,7 @@
 
 This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
 
-## Reproducing the analysis
+## Reproducing the results
 
 ### 1. Build JASP inputs for analysis
 
