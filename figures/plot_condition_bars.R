@@ -69,7 +69,7 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
     geom_text(
       aes(y = mean + label_offset, label = sprintf(value_fmt, mean)),
       position = position_nudge(x = 0.34),
-      hjust = 1, vjust = 0, size = 3.1, colour = "black",
+      hjust = 1, vjust = 0, size = 3, colour = "black",
       family = plot_font
     ) +
     # Bayes-factor brackets
@@ -93,10 +93,11 @@ bar_plot <- function(df, metric, y_label, value_fmt, y_breaks, y_min, y_max) {
     ) +
     coord_cartesian(ylim = c(y_min, y_max), clip = "off") +
     labs(x = NULL) +
-    theme_grey(base_size = 9, base_family = plot_font) +
+    theme_grey(base_size = 7, base_family = plot_font) +
     theme(
-      axis.title.y = element_text(size = 8),
-      axis.text    = element_text(size = 8),
+      axis.title.x = element_text(size = 7),
+      axis.title.y = element_text(size = 7),
+      axis.text    = element_text(size = 7),
       panel.grid.major.x = element_blank(),
       panel.grid.minor.x = element_blank(),
       plot.margin  = margin(0, 0, 0, 0.05, unit = "cm"),
@@ -135,5 +136,5 @@ save_pdf <- function(plot, file, width, height) {
   message("Wrote ", file)
 }
 
-save_pdf(p_success, "success_rate_by_condition_bar.pdf", 3, 2.5)
-save_pdf(p_time,    "completion_time_by_condition_bar.pdf", 3, 2.5)
+save_pdf(p_success, "success_rate_by_condition_bar.pdf", 2.5, 2)
+save_pdf(p_time,    "completion_time_by_condition_bar.pdf", 2.8, 2)
