@@ -15,8 +15,8 @@ pick_font <- function(candidates = c("Times New Roman", "Tinos",
 }
 plot_font <- pick_font()
 # Match the other paper figures (Figs. 3, 4, alpha-by-window): ggplot2's
-# default grey theme at base_size 9, all text in Times New Roman.
-theme_set(theme_grey(base_size = 9, base_family = plot_font))
+# default grey theme, all text in Times New Roman at 7 pt.
+theme_set(theme_grey(base_size = 7, base_family = plot_font))
 
 # Explicit font override for all plot text to keep consistent paper styling.
 update_geom_defaults("text", list(family = plot_font))
@@ -40,7 +40,7 @@ freq_by_cond <- readr::read_csv(
     frequency = tidyr::replace_na(frequency, 0L)
   )
 
-# 2. Failure definitions (for gray axis labels) ------------------------
+# 2. Failure axis labels -----------------------------------------------
 failure_labels <- tibble(
   failure = c(
     "Passive Wait",
@@ -52,15 +52,18 @@ failure_labels <- tibble(
     "Slippage",
     "Safety Conflict"
   ),
+  # Axis shows failure names only (definitions are given in the paper text).
+  # Long names wrap onto two lines so the label column stays narrow and the
+  # bars get more of the figure width.
   axis_label = c(
-    "<b>Passive Wait</b><br><span style='color:#666666;'>Human remains idle while task-relevant work<br>is available</span>",
-    "<b>Redundant Retrieval</b><br><span style='color:#666666;'>Both agents retrieve the same item</span>",
-    "<b>Missed Grab</b><br><span style='color:#666666;'>Robot closes the gripper<br>without securing the bottle</span>",
-    "<b>Task Model Uncertainty</b><br><span style='color:#666666;'>Human hesitates or mis-sequences actions<br>due to uncertainty about the task</span>",
-    "<b>Safety Avoidance</b><br><span style='color:#666666;'>Human stops/changes motion to avoid<br>potential contact with the robot</span>",
-    "<b>Capability Miscalibration</b><br><span style='color:#666666;'>Human expects the robot to perform an action<br>it cannot or will not perform</span>",
-    "<b>Slippage</b><br><span style='color:#666666;'>Bottle slips or drops from the robot's grasp<br>during manipulation</span>",
-    "<b>Safety Conflict</b><br><span style='color:#666666;'>Unintended physical contact between<br>human and robot</span>"
+    "Passive Wait",
+    "Redundant\nRetrieval",
+    "Missed Grab",
+    "Task Model\nUncertainty",
+    "Safety Avoidance",
+    "Capability\nMiscalibration",
+    "Slippage",
+    "Safety Conflict"
   )
 )
 
@@ -104,7 +107,7 @@ p <- ggplot(
     position = position_stack(vjust = 0.5, reverse = TRUE),
     colour = "black",
     family = plot_font,
-    size = 2.6
+    size = 7 / .pt  # 7 pt (geom_text sizes are in mm)
   ) +
   # Total count at the right edge of each bar
   geom_text(
@@ -113,7 +116,7 @@ p <- ggplot(
     aes(x = failure, y = total_count, label = total_count),
     hjust = -0.2,
     family = plot_font,
-    size = 2.6
+    size = 7 / .pt  # 7 pt (geom_text sizes are in mm)
   ) +
   coord_flip(clip = "off") +
   # Same mapping as the success-rate and completion-time bar charts: ggplot2's
@@ -121,7 +124,7 @@ p <- ggplot(
   # the two remaining conditions keep their positions 2 and 3 (green, blue)
   # rather than falling back to the two-level default of red/teal.
   scale_fill_manual(
-    name = "Condition",
+    name = NULL,  # no legend title; the condition names speak for themselves
     values = c(
       "Human-ACT"       = "#00BA38",  # default hue green
       "Human-Diffusion" = "#619CFF"   # default hue blue
@@ -134,22 +137,18 @@ p <- ggplot(
   ) +
   scale_x_discrete(labels = setNames(axis_labels$axis_label, axis_labels$failure)) +
   labs(x = NULL) +
-  # Same theme as the other figures: theme_grey base, Times New Roman, 8 pt
+  # Same theme as the other figures: theme_grey base, Times New Roman, 7 pt
   # axis text/titles, and grid lines only on the value axis. Under coord_flip
   # the categorical axis is the *y* grid, so blanking .y here is the analogue of
   # the `panel.grid.major.x = element_blank()` used in the vertical bar charts.
-  theme_grey(base_size = 9, base_family = plot_font) +
+  theme_grey(base_size = 7, base_family = plot_font) +
   theme(
-    axis.title.x = element_text(size = 8, margin = margin(t = 4), family = plot_font),
-    axis.text.x  = element_text(size = 8, family = plot_font),
-    axis.text.y  = ggtext::element_markdown(size = 8, lineheight = 1.15, family = plot_font),
-    # The only deliberate departure from the other figures: category ticks are
-    # dropped here because they abut the wrapped definition text and read as
-    # trailing hyphens. The vertical bar charts keep theirs (single-line labels).
+    axis.title.x = element_text(size = 7, margin = margin(t = 4), family = plot_font),
+    axis.text.x  = element_text(size = 7, family = plot_font),
+    axis.text.y  = element_text(size = 7, lineheight = 0.9, family = plot_font),
     axis.ticks.y = element_blank(),
-    legend.title = element_text(size = 8, face = "bold", family = plot_font),
-    legend.text  = element_text(size = 8, family = plot_font),
-    legend.justification = c("left", "center"),
+    legend.text  = element_text(size = 7, family = plot_font),
+    legend.justification = c("right", "bottom"),
     legend.key.size    = unit(9, "pt"),
     legend.background  = element_rect(fill = "white", colour = NA),
     legend.margin      = margin(2, 4, 2, 4),
@@ -157,11 +156,11 @@ p <- ggplot(
     panel.grid.minor.y = element_blank(),
     plot.margin        = margin(2, 12, 2, 2, unit = "pt")  # right padding for the total labels
   ) +
-  # legend inside the empty area at mid-right (API changed in ggplot2 3.5)
+  # legend inside the empty area at bottom-right (API changed in ggplot2 3.5)
   if (utils::packageVersion("ggplot2") >= "3.5.0") {
-    theme(legend.position = "inside", legend.position.inside = c(0.62, 0.45))
+    theme(legend.position = "inside", legend.position.inside = c(0.98, 0.03))
   } else {
-    theme(legend.position = c(0.62, 0.45))
+    theme(legend.position = c(0.98, 0.03))
   }
 
 # 5. Save as vector PDF -----------------------------------------------
@@ -176,8 +175,8 @@ for (outfile in outfiles) {
     filename = outfile,
     plot     = p,
     device   = cairo_pdf,
-    width    = 7,
-    height   = 3,
+    width    = 3.3374,
+    height   = 2,  # tall enough for the two-line category labels at 7 pt
     units    = "in",
     dpi      = 300
   )
