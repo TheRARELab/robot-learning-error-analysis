@@ -52,19 +52,8 @@ failure_labels <- tibble(
     "Slippage",
     "Safety Conflict"
   ),
-  # Axis shows failure names only (definitions are given in the paper text).
-  # Long names wrap onto two lines so the label column stays narrow and the
-  # bars get more of the figure width.
-  axis_label = c(
-    "Passive Wait",
-    "Redundant\nRetrieval",
-    "Missed Grab",
-    "Task Model\nUncertainty",
-    "Safety Avoidance",
-    "Capability\nMiscalibration",
-    "Slippage",
-    "Safety Conflict"
-  )
+  # Axis shows failure names only (definitions are given in the paper text)
+  axis_label = failure
 )
 
 # 3. Join, compute totals, and order failures by total count -----------
@@ -176,7 +165,7 @@ for (outfile in outfiles) {
     plot     = p,
     device   = cairo_pdf,
     width    = 3.3374,
-    height   = 2,  # tall enough for the two-line category labels at 7 pt
+    height   = 2,
     units    = "in",
     dpi      = 300
   )
