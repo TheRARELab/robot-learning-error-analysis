@@ -14,7 +14,9 @@ pick_font <- function(candidates = c("Times New Roman", "Tinos",
   if (length(hit)) hit[1] else candidates[1]
 }
 plot_font <- pick_font()
-theme_set(theme_bw(base_size = 8, base_family = plot_font))
+# Match the other paper figures (Figs. 3, 4, alpha-by-window): ggplot2's
+# default grey theme at base_size 9, all text in Times New Roman.
+theme_set(theme_grey(base_size = 9, base_family = plot_font))
 
 # Explicit font override for all plot text to keep consistent paper styling.
 update_geom_defaults("text", list(family = plot_font))
@@ -92,7 +94,7 @@ p <- ggplot(
   aes(x = failure, y = frequency, fill = condition)
 ) +
   geom_col(
-    width = 0.7, colour = "grey20", linewidth = 0.3,
+    width = 0.7,
     position = position_stack(reverse = TRUE)
   ) +
   # Condition-wise counts in each coloured segment
@@ -101,7 +103,6 @@ p <- ggplot(
     aes(label = frequency),
     position = position_stack(vjust = 0.5, reverse = TRUE),
     colour = "black",
-    fontface = "bold",
     family = plot_font,
     size = 2.6
   ) +
@@ -111,17 +112,19 @@ p <- ggplot(
     inherit.aes = FALSE,
     aes(x = failure, y = total_count, label = total_count),
     hjust = -0.2,
-    fontface = "bold",
     family = plot_font,
     size = 2.6
   ) +
   coord_flip(clip = "off") +
-  # softer, paper-friendly palette + descriptive labels
+  # Same mapping as the success-rate and completion-time bar charts: ggplot2's
+  # default three-level hue palette. Human-Human is dropped from this figure, so
+  # the two remaining conditions keep their positions 2 and 3 (green, blue)
+  # rather than falling back to the two-level default of red/teal.
   scale_fill_manual(
     name = "Condition",
     values = c(
-      "Human-ACT" = "#B3CDE3",        # Pastel1 blue
-      "Human-Diffusion" = "#CCEBC5"  # Pastel1 green
+      "Human-ACT"       = "#00BA38",  # default hue green
+      "Human-Diffusion" = "#619CFF"   # default hue blue
     )
   ) +
   scale_y_continuous(
@@ -131,24 +134,27 @@ p <- ggplot(
   ) +
   scale_x_discrete(labels = setNames(axis_labels$axis_label, axis_labels$failure)) +
   labs(x = NULL) +
-  theme_bw(base_size = 8, base_family = plot_font) +
+  # Same theme as the other figures: theme_grey base, Times New Roman, 8 pt
+  # axis text/titles, and grid lines only on the value axis. Under coord_flip
+  # the categorical axis is the *y* grid, so blanking .y here is the analogue of
+  # the `panel.grid.major.x = element_blank()` used in the vertical bar charts.
+  theme_grey(base_size = 9, base_family = plot_font) +
   theme(
-    axis.title.x = element_text(size = 9, margin = margin(t = 4), family = plot_font),
-    axis.text.x  = element_text(size = 7, colour = "grey20", family = plot_font),
-    axis.text.y  = ggtext::element_markdown(size = 7, lineheight = 1.15, family = plot_font),
-    axis.line.x  = element_line(colour = "grey20", linewidth = 0.3),
-    axis.ticks.x = element_line(colour = "grey20", linewidth = 0.3),
+    axis.title.x = element_text(size = 8, margin = margin(t = 4), family = plot_font),
+    axis.text.x  = element_text(size = 8, family = plot_font),
+    axis.text.y  = ggtext::element_markdown(size = 8, lineheight = 1.15, family = plot_font),
+    # The only deliberate departure from the other figures: category ticks are
+    # dropped here because they abut the wrapped definition text and read as
+    # trailing hyphens. The vertical bar charts keep theirs (single-line labels).
     axis.ticks.y = element_blank(),
     legend.title = element_text(size = 8, face = "bold", family = plot_font),
-    legend.text  = element_text(size = 7, family = plot_font),
+    legend.text  = element_text(size = 8, family = plot_font),
     legend.justification = c("left", "center"),
     legend.key.size    = unit(9, "pt"),
     legend.background  = element_rect(fill = "white", colour = NA),
     legend.margin      = margin(2, 4, 2, 4),
     panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor   = element_blank(),
-    panel.border       = element_blank(),
+    panel.grid.minor.y = element_blank(),
     plot.margin        = margin(2, 12, 2, 2, unit = "pt")  # right padding for the total labels
   ) +
   # legend inside the empty area at mid-right (API changed in ggplot2 3.5)
@@ -159,14 +165,22 @@ p <- ggplot(
   }
 
 # 5. Save as vector PDF -----------------------------------------------
-outfile <- "failure_frequency_stacked_by_condition.pdf"
-ggsave(
-  filename = outfile,
-  plot     = p,
-  device   = cairo_pdf,
-  width    = 7,
-  height   = 4,
-  units    = "in",
-  dpi      = 300
+# Two destinations: the working copy next to this script, and the paper copy in
+# figures/ (the name the manuscript includes), so the two never drift apart.
+outfiles <- c(
+  "failure_frequency_stacked_by_condition.pdf",
+  file.path("..", "figures", "failure_distribution_by_condition.pdf")
 )
-message("Wrote ", outfile, " using ", nrow(freq_by_cond), " rows of frequency data.")
+for (outfile in outfiles) {
+  ggsave(
+    filename = outfile,
+    plot     = p,
+    device   = cairo_pdf,
+    width    = 7,
+    height   = 3,
+    units    = "in",
+    dpi      = 300
+  )
+  message("Wrote ", outfile)
+}
+message("Used ", nrow(freq_by_cond), " rows of frequency data.")
