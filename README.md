@@ -1,6 +1,6 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
 [![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](ARXIV_URL)
-[![Failure Taxonomy](https://img.shields.io/badge/Failure%20Taxonomy-Space-FFD21E?logo=huggingface&logoColor=000000)](https://huggingface.co/spaces/therarelab/Codebook)
+[![Failure Taxonomy](https://img.shields.io/badge/Failure%20Taxonomy-Space-FFD21E?logo=huggingface&logoColor=000000)](https://huggingface.co/spaces/anonymoushrc/Codebook)
 [![Dataset](https://img.shields.io/badge/Dataset-Download-2da44e?logo=github&logoColor=white)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)
 [![Models](https://img.shields.io/badge/Models-Download-2da44e?logo=github&logoColor=white)](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)
 [![Video](https://img.shields.io/badge/Video-Watch-FF0000?logo=youtube&logoColor=white)](VIDEO_URL)
