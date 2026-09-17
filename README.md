@@ -1,5 +1,5 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
-[Paper (arXiv)](ARXIV_URL) · [Failure Taxonomy](https://huggingface.co/spaces/anonymoushrc/Codebook) · [Dataset](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip) · [Models](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip) · [Video](VIDEO_URL) · [Project Page](PROJECT_PAGE_URL)
+[Failure Taxonomy](https://huggingface.co/spaces/anonymoushrc/Codebook)
 
 
 
