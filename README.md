@@ -67,7 +67,7 @@ Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to 
 
 LeRobot-format teleoperation demonstrations collected with the `so101_follower` arm at 30 FPS. Each task contains 50 episodes.
 
-**[Download dataset](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)**
+**[[Download dataset](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573)**
 
 | Directory | Task | Frames | Size |
 |---|---|---:|---:|
@@ -85,7 +85,7 @@ Each directory contains:
 
 The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as float32 `safetensors` state dictionaries.
 
-**[Download model checkpoints](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)**
+**[[Download model checkpoints](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573)**
 
 | File | Policy | Parameters | Size | Vision backbone |
 |---|---|---:|---:|---|
@@ -96,17 +96,3 @@ ACT uses an action-chunk size of 100 and a 512-dimensional transformer. Its VAE 
 
 The Diffusion Policy uses a `512 → 1024 → 2048` U-Net with approximately 255.4M parameters.
 
-## Citation
-
-If you use the dataset, models, failure taxonomy, or analysis code, please cite our paper:
-
-```bibtex
-@article{ergogo2026hrc,
-  title   = {Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models},
-  author  = {...},
-  journal = {...},
-  year    = {2026}
-}
-```
-
-> Citation information will be updated after publication.
