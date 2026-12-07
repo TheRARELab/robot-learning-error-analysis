@@ -81,6 +81,12 @@ Each directory contains:
 - `videos/` — MP4 observations
 - `meta/` — dataset metadata, including `info.json` and episode statistics
 
+### On Hugging Face
+
+- **[therarelab/medication_kitting_so100_so101_602](https://huggingface.co/datasets/therarelab/medication_kitting_so100_so101_602)**: the three datasets above merged with the lab's other medication-kitting recordings (SO100 and SO101 arms) into one LeRobot v3.0 dataset. It has 602 episodes and 286,484 frames.
+- The three study datasets on their own: [bottles_red_green](https://huggingface.co/datasets/therarelab/bottles_red_green), [bottle_red_left](https://huggingface.co/datasets/therarelab/bottle_red_left) and [bottle_green_right](https://huggingface.co/datasets/therarelab/bottle_green_right).
+- **[HRC Failure Taxonomy collection](https://huggingface.co/collections/therarelab/hrc-failure-taxonomy-in-visuomotor-models-hri-2027-6b171997607c3c0b24aa9fb2)**: every dataset, policy checkpoint and interactive tool for the paper in one place.
+
 ## Policy checkpoints
 
 The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as float32 `safetensors` state dictionaries.
