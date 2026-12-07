@@ -1,11 +1,21 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
-[Failure Taxonomy](https://huggingface.co/spaces/anonymoushrc/Codebook)
 
+**[Project page](https://amanuelergogo.github.io/act-diffusion-failures/) · [Paper (PDF)](https://amanuelergogo.github.io/act-diffusion-failures/paper.pdf) · [Video](https://amanuelergogo.github.io/act-diffusion-failures/assets/study-video.mp4) · [Hugging Face collection](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2) · [Failure codebook](https://huggingface.co/spaces/therarelab/hrc-failures) · [Data explorer](https://huggingface.co/spaces/therarelab/hrc-experiment-explorer)**
 
+This repository contains the data-processing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, and figure scripts for our HRI 2027 paper. The datasets, policy checkpoints, study videos and interactive tools are on Hugging Face, linked below.
 
-This repository contains data-processing and preprocessing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, datasets used to train the visuomotor policies and ACT and Diffusion Policy checkpoints deployed in the collaborative medication dispensing study.
+## Resources
 
-<!-- <img width="700" alt="image" src="https://github.com/user-attachments/assets/0498e99b-021f-4bc7-8e22-725d084f7aff" /> -->
+| Resource | Link | Description |
+|---|---|---|
+| Project page | [amanuelergogo.github.io/act-diffusion-failures](https://amanuelergogo.github.io/act-diffusion-failures/) | Paper, video, key findings and the failure taxonomy |
+| Hugging Face collection | [Collaboration Failures (HRI 2027)](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2) | All datasets, models and tools below in one place |
+| Failure codebook | [therarelab/hrc-failures](https://huggingface.co/spaces/therarelab/hrc-failures) | Each failure category with its definition, a representative clip and every coded segment |
+| Data explorer | [therarelab/hrc-experiment-explorer](https://huggingface.co/spaces/therarelab/hrc-experiment-explorer) | Interactive explorer over the per-trial study data (success, completion time, safety, failures) |
+| Study videos | [therarelab/codebook-videos](https://huggingface.co/datasets/therarelab/codebook-videos) | The 288 overhead trial recordings that were coded (32 participants × 3 conditions × 3 trials) |
+| Demonstrations | [therarelab/medication_kitting_so100_so101_602](https://huggingface.co/datasets/therarelab/medication_kitting_so100_so101_602) | All 602 medication-kitting demonstrations (SO100 + SO101), LeRobot v3.0 |
+| ACT policy (deployed) | [therarelab/act_medication_kitting_602](https://huggingface.co/therarelab/act_medication_kitting_602) | ACT checkpoint the robot ran in the Human-ACT condition |
+| Diffusion Policy (deployed) | [therarelab/diffusion_policy_medication_kitting_602](https://huggingface.co/therarelab/diffusion_policy_medication_kitting_602) | Diffusion Policy checkpoint the robot ran in the Human-Diffusion condition |
 
 ## Reproducing the results
 
@@ -65,34 +75,43 @@ Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to 
 
 ## Datasets
 
-LeRobot-format teleoperation demonstrations collected with the `so101_follower` arm at 30 FPS. Each task contains 50 episodes.
+LeRobot-format medication-kitting human demonstrations (SO100 and SO101 arms), are also available as a single LeRobot v3.0 dataset: [therarelab/medication_kitting_so100_so101_602](https://huggingface.co/datasets/therarelab/medication_kitting_so100_so101_602) (602 episodes, 286,484 frames).
 
-**[[Download dataset](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/dataset.zip)](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573)**
-
-| Directory | Task | Frames | Size |
-|---|---|---:|---:|
-| `bottles_red_green/` | Retrieve both bottles | 27,432 | 439 MB |
-| `bottle_red_left/` | Retrieve red bottle from left | 31,130 | 461 MB |
-| `bottle_green_right/` | Retrieve green bottle from right | 17,075 | 276 MB |
-
-Each directory contains:
-
-- `data/` — Parquet trajectory data
-- `videos/` — MP4 observations
-- `meta/` — dataset metadata, including `info.json` and episode statistics
+```python
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
+ds = LeRobotDataset("therarelab/medication_kitting_so100_so101_602")
+```
 
 ## Policy checkpoints
 
-The study deployed ACT and Diffusion Policy models trained on the datasets above. Checkpoints are provided as float32 `safetensors` state dictionaries.
+The study deployed ACT and Diffusion Policy models.
 
-**[[Download model checkpoints](https://github.com/TheRARELab/robot-learning-error-analysis/releases/download/v1.0.0/models.zip)](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573)**
-
-| File | Policy | Parameters | Size | Vision backbone |
+| Hugging Face model | Policy | Parameters | Size | Vision backbone |
 |---|---|---:|---:|---|
-| `ACT.safetensors` | ACT | 51,668,662 | 207 MB | ResNet-18, ImageNet initialized, shared across both camera views |
-| `Diffusion.safetensors` | Diffusion Policy | 266,622,824 | 1.07 GB | ResNet-18, trained from scratch, shared across both camera views |
+| [therarelab/act_medication_kitting_602](https://huggingface.co/therarelab/act_medication_kitting_602) | ACT | 51,668,662 | 207 MB | ResNet-18, ImageNet initialized, shared across both camera views |
+| [therarelab/diffusion_policy_medication_kitting_602](https://huggingface.co/therarelab/diffusion_policy_medication_kitting_602) | Diffusion Policy | 266,622,824 | 1.07 GB | ResNet-18, trained from scratch, shared across both camera views |
 
 ACT uses an action-chunk size of 100 and a 512-dimensional transformer. Its VAE encoder contains approximately 17.3M parameters and is not used during inference.
 
 The Diffusion Policy uses a `512 → 1024 → 2048` U-Net with approximately 255.4M parameters.
 
+Load a checkpoint in LeRobot with `--policy.path=therarelab/act_medication_kitting_602` (or `therarelab/diffusion_policy_medication_kitting_602`).
+
+## Citation
+
+```bibtex
+@inproceedings{ergogo2027hrc,
+  title     = {{Human-Robot Collaboration Performance and Failure Taxonomy
+               in Generative Visuomotor Models}},
+  author    = {Ergogo, Amanuel and Henderson, Grant and
+               Osorio Vela, Miguel Mateo and Mudaliar, Vidhi
+               and Han, Zhao},
+  booktitle = {Proceedings of the 22nd ACM/IEEE International
+               Conference on Human-Robot Interaction (HRI '27)},
+  year      = {2027},
+  location  = {Santa Clara, CA, USA},
+  address   = {New York, NY, USA},
+  numpages  = {10},
+  publisher = {Association for Computing Machinery}
+}
+```
