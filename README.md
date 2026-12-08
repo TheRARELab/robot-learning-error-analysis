@@ -1,21 +1,9 @@
 # Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models
 
-**[Project page](https://amanuelergogo.github.io/act-diffusion-failures/) · [Paper (PDF)](https://amanuelergogo.github.io/act-diffusion-failures/paper.pdf) · [Video](https://amanuelergogo.github.io/act-diffusion-failures/assets/study-video.mp4) · [Hugging Face collection](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2) · [Failure codebook](https://huggingface.co/spaces/therarelab/hrc-failures) · [Data explorer](https://huggingface.co/spaces/therarelab/hrc-experiment-explorer)**
+**[Project page](https://amanuelergogo.github.io/act-diffusion-failures/) ·  [Paper (PDF)](https://amanuelergogo.github.io/act-diffusion-failures/paper.pdf) · [Video](https://amanuelergogo.github.io/act-diffusion-failures/assets/study-video.mp4) ·  [Hugging Face collection (Dataset, Models and others)](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2) · [Failure codebook](https://huggingface.co/spaces/therarelab/hrc-failures) ·
+[OSF](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573)**
 
-This repository contains the data-processing scripts, human failure annotations and rating exports, inter-rater reliability analysis, JASP files for hypothesis testing, and figure scripts for our HRI 2027 paper. The datasets, policy checkpoints, study videos and interactive tools are on Hugging Face, linked below.
-
-## Resources
-
-| Resource | Link | Description |
-|---|---|---|
-| Project page | [amanuelergogo.github.io/act-diffusion-failures](https://amanuelergogo.github.io/act-diffusion-failures/) | Paper, video, key findings and the failure taxonomy |
-| Hugging Face collection | [Collaboration Failures (HRI 2027)](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2) | All datasets, models and tools below in one place |
-| Failure codebook | [therarelab/hrc-failures](https://huggingface.co/spaces/therarelab/hrc-failures) | Each failure category with its definition, a representative clip and every coded segment |
-| Data explorer | [therarelab/hrc-experiment-explorer](https://huggingface.co/spaces/therarelab/hrc-experiment-explorer) | Interactive explorer over the per-trial study data (success, completion time, safety, failures) |
-| Study videos | [therarelab/codebook-videos](https://huggingface.co/datasets/therarelab/codebook-videos) | The 288 overhead trial recordings that were coded (32 participants × 3 conditions × 3 trials) |
-| Demonstrations | [therarelab/medication_kitting_so100_so101_602](https://huggingface.co/datasets/therarelab/medication_kitting_so100_so101_602) | All 602 medication-kitting demonstrations (SO100 + SO101), LeRobot v3.0 |
-| ACT policy (deployed) | [therarelab/act_medication_kitting_602](https://huggingface.co/therarelab/act_medication_kitting_602) | ACT checkpoint the robot ran in the Human-ACT condition |
-| Diffusion Policy (deployed) | [therarelab/diffusion_policy_medication_kitting_602](https://huggingface.co/therarelab/diffusion_policy_medication_kitting_602) | Diffusion Policy checkpoint the robot ran in the Human-Diffusion condition |
+This repository contains the data-processing scripts, human failure annotations and ratings, inter-rater reliability analysis, JASP files for hypothesis testing, and figure scripts for our HRI 2027 paper. The datasets, policy checkpoints, study videos and interactive tools to explore the study are on [Hugging Face Collection](https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2).
 
 ## Reproducing the results
 
@@ -71,7 +59,7 @@ Outputs:
 
 ### 4. For hypotheses testing
 
-Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to reproduce the empirical hypothesis tests reported in the paper.
+Open the `.jasp` files in `hypotheses/` with [JASP](https://jasp-stats.org/) to reproduce the empirical hypothesis tests reported in the paper. Alternatively, access the files on [OSF](https://osf.io/p3fqs/overview?view_only=9ffafe956690404d994a7ead19c62573).
 
 ## Datasets
 
